@@ -34,6 +34,8 @@ public class Main{
 
         while(playing){
             printMainMenu();
+            int choice = 
+
         }
         
         
@@ -53,6 +55,31 @@ public class Main{
         System.out.println("7. Employee management");
         System.out.println("8. Check mail (" + store.getMailBox().length + ")");
         System.out.println("0. Quit");
+    }
+
+
+    // ask for whole number betwen max and min
+    //keep asking until user will type 
+    public static int readInt(String prompt, int min, int max){
+        while(true){
+            System.out.println(prompt);
+            String line = input.nextLine(); // read whole line and avoid nextInt and nextLine skipping
+            try{
+                //parse input into ints
+                // catch will get any exceptions
+                int num = Integer.parseInt(line.trim());
+                if(num>=min && num<=max){
+                    return num;
+                }
+
+
+
+            }catch(Exception e ){
+                // typed something that isn't a number
+                //error message prints again and method goes again
+            }
+            System.out.println("Please enter valid number from "+min+" to "+max);
+        }
     }
 }
 

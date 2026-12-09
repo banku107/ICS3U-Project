@@ -33,4 +33,6 @@ public static final double CARROT_STORE_PRICE = 3.99;
 //conditions for the day system
 public static final int LOSS_DEBT_CONDITION = -100000;
 
+//names for potential job application/employees
+private static final String[] APPLICANTS_NAMES = {"Arush", "Javis", "Liam", "Shiv", "Joe", "Jeff", "Robert"};
 }

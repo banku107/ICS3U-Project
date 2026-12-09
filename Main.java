@@ -43,7 +43,7 @@ public class Main{
         System.out.println();
         //top : Store name, day, money and rating
 
-        System.out.println("===== " +  store.getName() + " Day: "+ Supermarket.getDay() + " $ "+money(store.getBankAccount()) + " " +store.getStarRating() + " starts =====");
+        System.out.println(" " +  store.getName() + " Day: "+ Supermarket.getDay() + " $ "+money(store.getBankAccount()) + " " +store.getStarRating() + " stars");
         System.out.println("1. Open the store to play the next day");
         System.out.println("2. View stats and inventory");
         System.out.println("3. Buy Stock");

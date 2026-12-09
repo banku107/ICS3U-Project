@@ -39,7 +39,7 @@ public class Main{
         
 
     }
-    public static printMainMenu(){
+    public static void  printMainMenu(){
         System.out.println();
         //top : Store name, day, money and rating
 

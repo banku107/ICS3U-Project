@@ -1,5 +1,36 @@
-import Java.util.Random;
-
 public class Supermarket{
+ /* Holds store data:
     
+Name, 
+bank account, 
+debt
+star rating,
+ cleanliness, 
+shelves, 
+backroom shelf 
+Prices
+Hired employees
+
+Methods: 
+buyStock
+sellStock
+hireEmployee
+fireEmployee
+openStore (runs day cycle)
+stockShelves
+
+Objects: 
+store
+
+*/
+private double storeRating = 3.0; // Your supermarket starts at a 3 star rating (1-5 rating system)
+
+
+//constants
+public static final double EGGS_STORE_PRICE = 7.99;
+public static final double CARROT_STORE_PRICE = 3.99;
+
+//conditions for the day system
+public static final int LOSS_DEBT_CONDITION = -100000;
+
 }

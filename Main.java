@@ -19,6 +19,7 @@ public class Main{
         String name = input.nextLine();
         if(name.equals("")){
             name = "Aura-Mart";
+            
         }
         
         

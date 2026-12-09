@@ -7,9 +7,9 @@ public class Main{
     static Supermarket store;// player's store
     Scanner console = new Scanner(System.in);
     public static void main(String[] args){
-        System.out.println("=====================================");
-        System.out.println("     WELCOME TO SUPERMARKET TYCOON");
-        System.out.println("=====================================");
+        System.out.println("");
+        System.out.println("WELCOME TO SUPERMARKET TYCOON");
+        System.out.println("");
         System.out.println("You just inherited a supermarket... and $50,000 of debt.");
         System.out.println("Pay it off before it reaches $100,000. Good luck!");
         System.out.println();

@@ -9,7 +9,7 @@ star rating,
 shelves, 
 backroom shelf 
 Prices
-Hired employees (static)
+Hired employees
 
 Methods: 
 buyStock
@@ -23,4 +23,14 @@ Objects:
 store
 
 */
+private double storeRating = 3.0; // Your supermarket starts at a 3 star rating (1-5 rating system)
+
+
+//constants
+public static final double EGGS_STORE_PRICE = 7.99;
+public static final double CARROT_STORE_PRICE = 3.99;
+
+//conditions for the day system
+public static final int LOSS_DEBT_CONDITION = -100000;
+
 }

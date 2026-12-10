@@ -34,7 +34,70 @@ public class Main{
 
         while(playing){
             printMainMenu();
-            int choice = 
+            int choice = readInt("Choose an option", 0, 8);
+
+
+            //send the player whatever choice they picked
+            switch(choice){
+                case 1:
+                    store.openStore();
+
+                    // check if game is over every day
+
+                    if(store.isGameOver()){
+                        System.out.println();
+                        System.out.println(" GAME OVER ");
+                        System.out.println("Your debt reached $"+Math.abs(store.getDebt())+ ". The loan sharks are here!" );
+                        System.out.println("You lasted " + Supermarket.getDay() + " days");
+
+                    }else if(store.isDebtFree()){
+                        System.out.println();
+                        System.out.println("YOU WIN!");
+                        System.out.println("You paid off all your debt in "+ Supermarket.getDay() + " days");
+                        playing = false;
+
+                    }
+                        break;
+                case 2: 
+                        // show everything about the store at one
+                        System.out.println();
+                        store.showStats();
+                        System.out.println();
+                        store.showInventory();
+                        System.out.println();
+                        store.printShelves(store.getShelves());
+                        break;
+                        
+                case 3:
+                        //stock buy menu
+                        store.buyStock();
+                        break;
+                case 4:
+                        // stock sell menu from stock buyer(lower price sell)
+                        store.sellStock();
+                        break;
+                case 5:
+                        shelfMenu();
+                        break;
+                case 6:
+                        priceMenu();
+                        break;
+                case 7:
+                        employeeMenu();
+                        break;
+                case 8:
+                        mailboxMenu();
+                        break;
+                    
+;
+
+                        
+            }
+            System.out.println();
+            System.out.println("Thanks for playing"); 
+            
+
+
 
         }
         

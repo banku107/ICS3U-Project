@@ -83,3 +83,19 @@ public class Main{
     }
 }
 
+
+// other methods to be added
+// readDouble(prompt, min, max)
+// money(amount)
+//printItemlist()
+// chooseShelf(prompt)
+// shelfmenu()
+//setshelfitem()
+//buyShelf()
+//sellShelf()
+//pricemenu()
+//chooseemployee(prompt)
+//employeemenu()
+//mailboxMenu()
+//readLetter()
+

@@ -1,9 +1,8 @@
 import java.util.Random;
 
-// a letter in the store's mailbox. 3 kinds: loan shark reminders, customer complaints and job applications.
-// the mailbox is a Letter[] in Supermarket. arrays cant change size, so use addLetter/removeLetter:
-//     mailBox = Letter.addLetter(mailBox, new Letter(this));
-// you can add more messages to the dialogue arrays, a random one gets picked
+//Mailbox contains job applications, loan shark reminders, and complaints
+//The mailbox is a Letter[] array so use addLetter/removeLetter
+//Example for integration of the code: mailBox = Letter.addLetter(mailBox, new Letter(this));
 
 public class Letter {
 
@@ -15,23 +14,23 @@ public class Letter {
 
     // silly reminders
     private static final String[] LOAN_DIALOGUE = {
-            "Hello, its the loan shark.\nSeems like you are real behind on debt.\nEnjoy your knees while they are still intact.",
-            "Loan shark here. I know you can't wait to hear from me.\nHave you ever felt your knees bend backwards 90 degrees?\nIt does not feel great.\nAnyways have a great day.",
-            "Loan shark here, here is a friendly reminder to pay your debt!\nWant to hear a joke?\nWhat do you call a guy who doesn't pay his debts' knees?"
+            "It's the loan shark.\nI see that you are behind on debt.\nEnjoy your knees while they are still intact!",
+            "I know you can't wait to hear from me.\nHave you ever felt your knees bend backwards 90 degrees?.\nYou may just experience that soon.\n Have a great day!",
+            "Guess who's here, that's right, it's the loan shark.\n here is a friendly reminder to pay your debt!"
     };
 
     // custner cinmopants
     private static final String[] COMPLAINT_DIALOGUE = {
-            "Man, your security gave me wedgie after I said his mustache sucks\nYou will hear from my lawyers soon",
-            "YO FRIDGES TOO COLD MAN! HAD ME SHIVERN.\nUR LIGHTS TOO BRIGHT AND UR HEATER TOO HOT.\nMAN ALSO UR SECURITY GAVE ME A FAT WEDGIE.",
-            "Your store is nasty, too much garbage on the floor.\nI saw the janitor picking his butt and then touching some apples.\nEw."
+            "Man, your security sucks, they said that they were going to find my family and dox me or something like that",
+            "YO FRIDGES TOO COLD MAN! HAD ME SHIVERN.\nUR LIGHTS TOO BRIGHT AND UR HEATER TOO HOT.\nMAN ALSO UR SECURITY IS STEALING MY STAMPS.",
+            "Your store is nasty, too much garbage on the floor.\nI saw the janitor walk out of the bathroom without washing his hands\nEw."
     };
 
     // job applications, each row lines up with the Employee type numbers (CASHIER = 0, RESTOCKER = 1 ...)
     private static final String[][] WORKER_DIALOGUE = {
             { // cashier
                     "I have extensive knowledge behind managing money for billion dollar companies.\nPrevious work experience: McDonald's Cashier",
-                    "I am a young student, and I get good grades.\nReport Card:\nMath:51%\nEnglish:25%\nScience:2%\nHistory:-98%"
+                    "I am a young student, and I get good grades.\nReport Card:\nMath:18%\nEnglish:25%\nScience:2%\nHistory:99%%"
             },
             { // restocker
                     "I really need a job I need some cash.\nI work hard and I don't complain.",

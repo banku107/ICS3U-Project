@@ -29,13 +29,70 @@ public  class Quest {
 
     // make random quest that is little harder than where store currently is progressed till
     // so always is possible but wil take more work
-    public static int Quest randomQuest(Supermarket store){
+    public static  Quest randomQuest(Supermarket store){
         int type = (int)(Math.random() *NUM_TYPES);
         String giver = NPC[(int)(Math.random()*NPC.length)];
         int days = 3 + (int)(Math.random()*5); // give anywhere from 3 to 5 days to finish the quest
         int deadline = Supermarket.getDay()+days;
         int reward = 200+(int)(Math.random()*7)*100; // reward from 200 to 800
         double target;
+
+    if(type == MONEY){
+            //500 to 1500 more than they have at the moment and is rounded to nearest 100
+            target = Math.round((store.getBankAccount()+500+Math.random()*1000)*100)*100;
+
+    }else if (type == STARS){
+            target = store.getStarRating();
+            if(target>5){
+                target = 5;
+            }
+            
+        
+    }
+    else if(type == HIRE){
+                target = store.getNumEmployeesHired()+1+(int)(Math.random()*2); // 1 or 2 more
+
+    }else{
+                target = store.getShelves().length+1;
+                // cant ask for more shelves than max so it will ask for money instead
+                if(target>Shelf.getMaxShelves()){
+                    type = MONEY;
+                    target = Math.round((store.getBankAccount()+1000)/100)*100;
+
+                }
+    }
+    
+    return new Quest(type, target , deadline, reward, giver); 
+    
+
+    }
+
+    // will describe goal in words
+    public String getGoal(){
+        if(type == MONEY){
+            return "Have $"+(int)target+ " in your account";
+        }else if(type == STARS){
+            return "Reach" + target + "stars";
+        }else if(type == HIRE){
+            return "Have "+(int)target+" employees";
+        }else{
+            return "Have "+(int)target+" shelves";
+        }
+    }
+    //check if goal has been reached
+    public boolean isGoalReached(Supermarket store){
+        if(type == MONEY){
+            return store.getBankuAccount()>=target;
+
+        }
+        else if (type == STARS){
+            return store.getStarRating>=target;
+        }
+        else if(type == HIRE){
+            return store.getNumEmployeesHired()>= target;
+        }else{
+            return store.getShelves().length >= target;
+        }
     }
 
 

@@ -95,6 +95,48 @@ public  class Quest {
         }
     }
 
+    //runs at the end of every day
+    //pays reward if quest is over or fails if deadline has passed
+    public void checkProgress(Supermarket store){
+        if(completed||failed){
+            return; // quest is already over so there is nothing to do
+        }
+        if(isGoalReached(store)){
+            completed = true;
+            store.setBankAccount(store.getBankAccount()+reward);
+            System.out.println("QUEST COMPLETE!"+ giver+" is happy with your work and paid you $"+reward+"!");
+
+        }else if(Supermarket.getDay()>=deadlineDay){
+            failed = true;
+            System.out.println("Quest failed :( You didn't finish the request on time and now "+giver+" is sad D:");
+        }
+    }
+
+    //quest is active if it hasn't been completed of failed yet
+    public boolean isActive(){
+        return !completed && !failed;
+    }
+
+    //letter NPC will send to player
+    public Letter makeLetter(Supermarket store){
+        String body = "I have a favor to ask. \n"+getGoal()+" by day "+deadlineDay+".\n"+"If you can pull this off, I will pay you $"+reward+".";
+        return new Letter(store, "QUEST", giver, body);
+
+    }
+
+    public int getDaysLeft(){
+        return deadlineDay - Supermarket.getDay();
+
+    }
+    public int getReward(){
+        return reward;
+    }
+    @Override
+       public String toString() {
+        return giver + ": " + getGoal() + " by day " + deadlineDay
+                + " (" + getDaysLeft() + " days left, reward $" + reward + ")";
+    }
+
 
     
 }

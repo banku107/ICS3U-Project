@@ -14,11 +14,13 @@ public class Employee extends Person {
     public static final int MAX_LEVEL = 10;
     public static final int MIN_AGE = 16;
     public static final int MAX_AGE = 65;
+    public static final int CRIMINAL_ODDS = 5; // 1 in 5 people have a criminal record
 
     private int type;
     private int level;
     private int stamina;
     private int dayHired;
+    private boolean criminalRecord;
 
     // name type and level get passed in, age and cleanliness are random
     public Employee(String name, int type, int level) {
@@ -37,6 +39,8 @@ public class Employee extends Person {
         setLevel(level);
         stamina = getMaxStamina();
         dayHired = 0;
+        // random chance this person has a criminal record
+        criminalRecord = (int) (Math.random() * CRIMINAL_ODDS) == 0;
         numEmployees++;
     }
 
@@ -67,10 +71,17 @@ public class Employee extends Person {
         }
     }
 
-    public void levelUp() {
+    // give raise, stops at lvl 10. returns false if they were already max lvl
+    public boolean levelUp() {
         if (level < MAX_LEVEL) {
             level++;
+            return true;
         }
+        return false;
+    }
+
+    public boolean hasCriminalRecord() {
+        return criminalRecord;
     }
 
     public int getEmployeeType() {
@@ -101,6 +112,11 @@ public class Employee extends Person {
     }
 
     public String getTypeStr() {
+        return getTypeStr(type);
+    }
+
+    // static version so Main can turn any type number into the word
+    public static String getTypeStr(int type) {
         if (type == CASHIER) {
             return "cashier";
         }
@@ -116,8 +132,17 @@ public class Employee extends Person {
         return "unknown";
     }
 
+    // short one line version for menus, like "Bob (cashier, level 2)"
+    public String shortInfo() {
+        return getName() + " (" + getTypeStr() + ", level " + level + ")";
+    }
+
     @Override
     public String toString() {
-        return super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina();
+        String record = "";
+        if (criminalRecord) {
+            record = ", HAS A CRIMINAL RECORD";
+        }
+        return super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina() + record;
     }
 }

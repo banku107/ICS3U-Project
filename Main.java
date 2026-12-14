@@ -5,7 +5,7 @@ public class Main{
     // lose is when their debt reaches 100k or above
 
     static Supermarket store;// player's store
-    Scanner console = new Scanner(System.in);
+    static Scanner input = new Scanner(System.in); // one scanner for the whole game
     public static void main(String[] args){
         System.out.println("");
         System.out.println("WELCOME TO SUPERMARKET TYCOON");
@@ -49,6 +49,7 @@ public class Main{
                         System.out.println(" GAME OVER ");
                         System.out.println("Your debt reached $"+Math.abs(store.getDebt())+ ". The loan sharks are here!" );
                         System.out.println("You lasted " + Supermarket.getDay() + " days");
+                        playing = false;
 
                     }else if(store.isDebtFree()){
                         System.out.println();
@@ -88,18 +89,14 @@ public class Main{
                 case 8:
                         mailboxMenu();
                         break;
-                    
-
-
-                        
+                case 0:
+                        // quit the game
+                        playing = false;
+                        break;
             }
-            System.out.println();
-            System.out.println("Thanks for playing"); 
-            
-
-
-
         }
+        System.out.println();
+        System.out.println("Thanks for playing");
         
         
         //check 
@@ -116,7 +113,7 @@ public class Main{
         System.out.println("5. Manage shelves");
         System.out.println("6. Set prices");
         System.out.println("7. Employee management");
-        System.out.println("8. Check mail (" + store.getMailBox().length + ")");
+        System.out.println("8. Check mail (" + store.getMailbox().length + ")");
         System.out.println("0. Quit");
     }
 
@@ -176,7 +173,7 @@ public class Main{
     //item ID will start at 0 so we add 1 to make sure menu starts at 1
     public static void printItemList(){
         for(int i = 0; i<Shelf.NUM_ITEMS;i++){
-            System.out.println((i+1) + ". " + Shelf.getItemStr[i]);
+            System.out.println((i+1) + ". " + Shelf.getItemStr(i));
         }
     }
 
@@ -196,7 +193,6 @@ public class Main{
         while(inMenu){
             System.out.println();
             System.out.println("SHELF MANAGEMENT");
-            System.out.println(store.getShelves());
             store.printShelves(store.getShelves());
             System.out.println();
             System.out.println("1. Set items in shelf");
@@ -446,7 +442,7 @@ public class Main{
         System.out.println(letter.getMessage());
         System.out.println();
 
-        if (letter.getType() == Letter.APPLICATION) {
+        if (letter.getType() == Letter.JOB_APPLICATION) {
             // Job application: the letter holds the person who applied
             Employee applicant = letter.getApplicant();
             System.out.println("1. Hire " + applicant.getName() + "   2. Reject   0. Keep for later");

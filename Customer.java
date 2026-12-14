@@ -17,6 +17,7 @@ public class Customer extends Person{
     public static final int BASE_SUCCESS = 50;
     public static final int SUCCESS_PER_LEVEL = 5;
     public static final int STAMINA_PER_JOB = 1;
+    public static final int MAX_BUY_CHANCE = 95; // nobody is 100% sure to buy
 
     public Customer (int t) {
 
@@ -86,6 +87,37 @@ public class Customer extends Person{
             return HOBO;
         }
         return TROUBLEMAKER;
+    }
+
+    // customer looks at one shelf and maybe buys some of it.
+    // more consumerism = more likely to buy and buys more.
+    // cheaper than market price = more likely to buy, pricier = less likely.
+    // takes the items off the shelf and returns how much they paid
+    public double buyItems(Shelf s) {
+        if (consumerism <= 0 || s.getItemType() == Shelf.BLANK || s.getNumStock() == 0) {
+            return 0;
+        }
+
+        double price = Supermarket.getPrice(s.getItemType());
+        double market = Supermarket.getMarketPrice(s.getItemType());
+
+        // starts at consumerism x 10 (average joe = 50%), then scaled by how good the price is
+        int chance = (int) (consumerism * 10 * (market / price));
+        if (chance > MAX_BUY_CHANCE) {
+            chance = MAX_BUY_CHANCE;
+        }
+        int roll = (int) (Math.random() * 100);
+        if (roll >= chance) {
+            return 0; // decided not to buy
+        }
+
+        // buys between 1 and (consumerism / 2) items, but not more than the shelf has
+        int amount = (int) (Math.random() * (consumerism / 2)) + 1;
+        if (amount > s.getNumStock()) {
+            amount = s.getNumStock();
+        }
+        s.setNumStock(s.getNumStock() - amount);
+        return amount * price;
     }
 
     // dirtier customer = more chance of mess, true means they made a mess

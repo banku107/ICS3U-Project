@@ -82,11 +82,11 @@ public  class Quest {
     //check if goal has been reached
     public boolean isGoalReached(Supermarket store){
         if(type == MONEY){
-            return store.getBankuAccount()>=target;
+            return store.getBankAccount()>=target;
 
         }
         else if (type == STARS){
-            return store.getStarRating>=target;
+            return store.getStarRating()>=target;
         }
         else if(type == HIRE){
             return store.getNumEmployeesHired()>= target;

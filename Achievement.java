@@ -40,7 +40,7 @@ public class Achievement {
         //check if store reached achievement goal
         public boolean isReached(Supermarket store){
             switch(id){
-                case FIRST_PROFIT:
+                case FORWARDS_EVER:
                     return store.getDailyIncome()>store.getDailyCosts();
                 case RICH:
                     return store.getBankAccount()>=5000;
@@ -53,7 +53,7 @@ public class Achievement {
                 case DEBT_DESTROYER:
                     return store.getDebt()>=-40000;
                 case SHELF_MAXXER:
-                    return store.getShelves()>=10;
+                    return store.getShelves().length>=10;
                 default:
                     return false;
             }
@@ -67,7 +67,7 @@ public class Achievement {
                 //only check those that haven't been unlocked yet
                 if(!list[i].unlocked && list[i].isReached(store)){
                     list[i].unlocked = true;
-                    store.setBankAccount(store.getBankuAccount()+list[i].reward);
+                    store.setBankAccount(store.getBankAccount()+list[i].reward);
                     System.out.println("ACHIEVEMENT UNLOCKED! "+list[i].name+" ($"+list[i].reward+")");
                     newOnes++;
                 }

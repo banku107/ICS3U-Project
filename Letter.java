@@ -10,6 +10,7 @@ public class Letter {
     public static final int LOAN_SHARK = 0;
     public static final int COMPLAINT = 1;
     public static final int JOB_APPLICATION = 2;
+    public static final int NOTICE = 3; // robbery/theft reports, insurance payouts and quests
 
     private static final Random RNG = new Random();
 
@@ -79,6 +80,14 @@ public class Letter {
         applicant = e;
         message = build(s, "I'm applying for the " + e.getTypeStr() + " position.\n"
                 + pick(WORKER_DIALOGUE[e.getEmployeeType()]) + "\n\nMy resume:\n" + e, "Thanks,");
+    }
+
+    // general letter for robbery/theft reports, insurance payouts and quests
+    public Letter(Supermarket s, String title, String sender, String body) {
+        type = NOTICE;
+        this.title = title;
+        this.sender = sender;
+        message = build(s, body, "From,");
     }
 
     // every letter gets the same date, greeting and sign off

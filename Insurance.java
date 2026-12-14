@@ -32,8 +32,8 @@ public class Insurance {
         if(!insured){
             return;
         }
-        if(store.getBankAccount()>=premium){
-            store.getBankAccount(store.getBankAccount()-preem);
+        if(store.getBankAccount()>=preem){
+            store.setBankAccount(store.getBankAccount()-preem);
             System.out.println("Insurance payment today: $"+preem);
         }else{
             insured = false;
@@ -44,7 +44,7 @@ public class Insurance {
     // runs at end of every day and checks for robber or employee thief
 
     public void dailyCrimeCheck(Supermarket store){
-        checkforRobbery(store);
+        checkForRobbery(store);
         checkEmployeeTheft(store);
     }
 
@@ -53,7 +53,7 @@ public class Insurance {
     public void checkForRobbery(Supermarket store){
         //every guard makes robbery less likely
 
-        int guards  = store.getEmployeesofType(Employee.SECURITY).length;
+        int guards  = store.getEmployeesOfType(Employee.SECURITY).length;
         double chance = ROBBERY_CHANCE - guards*SEC_PROT;
 
         if(Math.random()<chance && store.getBankAccount()>0){
@@ -83,13 +83,13 @@ public class Insurance {
                 if(stolen>store.getBankAccount()){
                     stolen = (int)store.getBankAccount();
                 }
-                store.getBankAccount(store.getBankAccount() - stolen);
+                store.setBankAccount(store.getBankAccount() - stolen);
                 store.deleteEmployee(e);
 
                 System.out.println();
                 System.out.println(e.getName() + " the "+e.getTypeStr()+ " was caught stealing $"+stolen+". He got deported to Russaian Gulags by Dominik Tarczynski!!(benefits of connections)");
                 String body = "Your "+e.getTypeStr()+ " " + e.getName() + " got caught on camera taking $" + stolen + " from the register.\n They got deported... Maybe check those criminal records next time";
-                store.addLetter(newLetter(store,"THEFT REPORT", "Store Security Cameras", body));
+                store.addLetter(new Letter(store,"THEFT REPORT", "Store Security Cameras", body));
                 fileClaim(store,stolen);
 
 

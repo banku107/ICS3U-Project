@@ -65,4 +65,27 @@ public class Customer extends Person{
 
         setAge((int) (Math.random() * MAX_AGE) + 1);
     }
+
+    // picks a random customer type, more stars = more good customers
+    public static int randomType(double starRating) {
+        int goodChance = (int) (starRating * GOOD_CHANCE_PER_STAR);
+        int roll = (int) (Math.random() * 100);
+
+        if (roll < goodChance) {
+            // 1 in 5 good ones is a millionaire
+            if ((int) (Math.random() * MILLIONAIRE_ODDS) == 0) {
+                return MILLIONAIRE;
+            }
+            return AVERAGE_JOE;
+        }
+
+        int bad = (int) (Math.random() * NUM_BAD_TYPES);
+        if (bad == 0) {
+            return KAREN;
+        }
+        else if (bad == 1) {
+            return HOBO;
+        }
+        return TROUBLEMAKER;
+    }
 }

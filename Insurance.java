@@ -33,7 +33,7 @@ public class Insurance {
             return;
         }
         if(store.getBankAccount()>=preem){
-            store.setBankAccount(store.getBankAccount()-preem);
+            store.addCost(preem);
             System.out.println("Insurance payment today: $"+preem);
         }else{
             insured = false;
@@ -57,12 +57,12 @@ public class Insurance {
         double chance = ROBBERY_CHANCE - guards*SEC_PROT;
 
         if(Math.random()<chance && store.getBankAccount()>0){
-            double percent = 0.2 * Math.random()*0.2;
+            double percent = 0.2 + Math.random()*0.2;
             int stolen = (int)(store.getBankAccount()*percent);
             store.setBankAccount(store.getBankAccount()-stolen);
             System.out.println();
             System.out.println("YOUR STORE GOT ROBBED!! BROOOO!!! THE ROBBER TOOK $"+stolen+"!");
-            String body = "Last night a sussy bwoi broke into your store and stole $"+stolen+".\n"+" You should hire more guards to keep your store safe";
+            String body = "Last night a sussy bwoi broke into your store and stole $"+stolen+".\n"+"You should hire more guards to keep your store safe";
             store.addLetter(new Letter(store, "ROBBERY REPORT", "Police Department", body));
             fileClaim(store,stolen); // claim your insurance
 
@@ -99,7 +99,10 @@ public class Insurance {
     }
     // if ur insured then you get paid back and bonus, if not too bad
     public void fileClaim(Supermarket store, int amountLost){
-        if(!insured || amountLost<=0){
+        if(amountLost<=0){
+            return;
+        }
+        if(!insured){
             System.out.println("You aren't insured so that money is gone for good...");
             return;
         }
@@ -108,9 +111,9 @@ public class Insurance {
         claims++;
         preem = (int)(preem*PREMIUM_INCREASE);
 
-        System.out.println("Your insurance paid you $"+payout+"for the loss");
+        System.out.println("Your insurance paid you $"+payout+" for the loss");
         System.out.println("Your insurance payment went up to $"+preem+"/day");
-        String body = "We've paid you $"+payout+" for the loss of $"+amountLost+".\n"+"Because you made a claim and your daily payment is now $"+preem+".";
+        String body = "We've paid you $"+payout+" for the loss of $"+amountLost+".\n"+"Because you made a claim, your daily payment is now $"+preem+".";
         store.addLetter(new Letter(store, "INSURANCE PAYOUT", "Wakanda Insurance", body));
 
 
@@ -132,8 +135,8 @@ public class Insurance {
         }
         else{
             System.out.println("You are not insured at the moment");
-            System.out.println("For $"+preem+"/day and if you get robbed and we pay back what got stolen "+(int)(PAYOUT_BONUS*100)+"% extra");
-            System.out.println("(Each claim will raise your premium by"+(int)((PREMIUM_INCREASE-1)*100)+"%.");
+            System.out.println("For $"+preem+"/day, if you get robbed we pay back what got stolen plus "+(int)(PAYOUT_BONUS*100)+"% extra.");
+            System.out.println("(Each claim will raise your premium by "+(int)((PREMIUM_INCREASE-1)*100)+"%.)");
             int choice = Main.readInt("1.Buy insurance    0.Back: ",0,1);
             if(choice == 1){
                 insured = true;
@@ -149,6 +152,10 @@ public class Insurance {
 
     public int getPremium(){
         return preem;
+    }
+
+    public void setInsured(boolean insured){
+        this.insured = insured;
     }
     
 }

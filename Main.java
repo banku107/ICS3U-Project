@@ -18,7 +18,7 @@ public class Main{
         System.out.println("What is the name of your store?");
         String name = input.nextLine();
         if(name.equals("")){
-            name = "Aura-Mart";
+            name = "My SuperMarket";
 
         }
         //create store(sets up debt, shelves, money and first cashier)
@@ -34,7 +34,7 @@ public class Main{
 
         while(playing){
             printMainMenu();
-            int choice = readInt("Choose an option", 0, 8);
+            int choice = readInt("Choose an option", 0, 10);
 
 
             //send the player whatever choice they picked
@@ -89,6 +89,17 @@ public class Main{
                 case 8:
                         mailboxMenu();
                         break;
+                case 9:
+                        store.getInsurance().insuranceMenu();
+                        break;
+                case 10:
+                        if(payDebtMenu()){
+                            System.out.println();
+                            System.out.println("YOU WIN!");
+                            System.out.println("You paid off all your debt in "+ Supermarket.getDay() + " days");
+                            playing = false;
+                        }
+                        break;
                 case 0:
                         // quit the game
                         playing = false;
@@ -109,11 +120,13 @@ public class Main{
         System.out.println("1. Open the store to play the next day");
         System.out.println("2. View stats and inventory");
         System.out.println("3. Buy Stock");
-        System.out.println("4. Seel stock to mart(lower rates)");
+        System.out.println("4. Sell stock to mart (lower rates)");
         System.out.println("5. Manage shelves");
         System.out.println("6. Set prices");
         System.out.println("7. Employee management");
         System.out.println("8. Check mail (" + store.getMailbox().length + ")");
+        System.out.println("9. Insurance");
+        System.out.println("10. Pay toward debt ($" + money(Math.abs(store.getDebt())) + " owed)");
         System.out.println("0. Quit");
     }
 
@@ -407,6 +420,24 @@ public class Main{
     }
 
    
+    public static boolean payDebtMenu() {
+        System.out.println();
+        System.out.println(" PAY DEBT ");
+        System.out.println("Bank balance: $" + money(store.getBankAccount()));
+        System.out.println("Debt owed: $" + money(Math.abs(store.getDebt())));
+        int max = (int) Math.min(store.getBankAccount(), Math.ceil(Math.abs(store.getDebt())));
+        if (max <= 0) {
+            System.out.println("You don't have any money to pay with.");
+            return false;
+        }
+        int amount = readInt("How much do you want to pay? (0 to cancel, max " + max + "): ", 0, max);
+        double paid = store.payDebt(amount);
+        if (paid > 0) {
+            System.out.println("You paid $" + money(paid) + ". You now owe $" + money(Math.abs(store.getDebt())) + ".");
+        }
+        return store.isDebtFree();
+    }
+
     // Shows all the letters (job applications, complaints, loan shark reminders)
     public static void mailboxMenu() {
         boolean inMenu = true;

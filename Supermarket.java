@@ -10,16 +10,27 @@ Objects held:
 store
 */
 public class Supermarket {
-    //market prices and BulkMart supplier prices (index 0 to 6 matches Shelf constants)
-    private static final double[] MARKET_PRICES = {2.99, 1.99, 4.99, 9.99, 5.99, 2.99, 4.99};
-    private static final double[] SUPPLIER_PRICES = {2.0, 1.0, 3.0, 7.0, 4.0, 1.0, 4.0};
+    //market prices and BulkMart supplier prices (index 0 to 15 matches Shelf constants)
+    private static final double[] MARKET_PRICES = {2.99, 1.99, 4.99, 9.99, 5.99, 2.99, 4.99,
+            1.99, 2.99, 6.99, 2.49, 5.99, 7.99, 8.99, 4.49, 4.99};
+    private static final double[] SUPPLIER_PRICES = {1.0, 0.75, 2.0, 4.0, 2.25, 1.0, 2.0,
+            0.75, 1.0, 2.75, 1.0, 2.25, 3.0, 3.5, 1.75, 2.0};
     //main store constants
-    public static final int CUSTOMERS_PER_CASHIER_LEVEL = 5;
+    public static final int CUSTOMERS_PER_CASHIER_LEVEL = 25;
+    public static final int CUSTOMERS_PER_STAR = 20;
+    public static final int BASE_CUSTOMERS = 20;
+    public static final int RANDOM_CUSTOMERS = 15;
+    public static final int ITEMS_PER_STAMINA = 5;
     public static final double SELL_BACK_RATE = 0.75;
-    public static final int MESS_DIRT = 10;
-    public static final double FIT_STAR_PENALTY = 0.1;
+    public static final int MESS_DIRT = 2;
+    public static final int CLEAN_PER_STAMINA = 5;
+    public static final int DIRTY_LEVEL = 50;
+    public static final double DIRTY_STAR_PENALTY = 0.02;
+    public static final double HAPPY_STAR_BONUS = 0.04;
+    public static final double NO_CASHIER_STAR_PENALTY = 0.01;
+    public static final double FIT_STAR_PENALTY = 0.01;
     public static final int SHELF_MAINTENANCE = 10;
-    public static final int MORTGAGE_PAYMENT = 300;
+    public static final int LOAN_INTEREST = 300;
     public static final int GAME_OVER_DEBT = -100000;
     //names for random job applicants
     private static final String[] APPLICANT_NAMES = {
@@ -28,7 +39,7 @@ public class Supermarket {
     };
     //shared day counter and prices set by the player
     private static int day = 0;
-    private static double[] itemPrices = {2.99, 1.99, 4.99, 9.99, 5.99, 2.99, 4.99};
+    private static double[] itemPrices = MARKET_PRICES.clone();
 
     //store data fields
     private String name;
@@ -38,6 +49,9 @@ public class Supermarket {
     private int cleanliness; //0 to 100
     private double dailyIncome;
     private double dailyCosts;
+    private int turnedAway;
+    private int messesToday;
+    private int fitsToday;
 
     private int[] backroomStock;
     private Shelf[] shelves;
@@ -57,7 +71,7 @@ public class Supermarket {
         }
 
         this.name = name;
-        bankAccount = 1000.0;
+        bankAccount = 3000.0;
         debt = -50000.0;
         starRating = 3.0;
         cleanliness = 100;
@@ -118,7 +132,7 @@ public class Supermarket {
     }
 
     public double getStarRating(){
-        return starRating;
+        return Math.round(starRating * 10.0) / 10.0;
     }
     //keeps star rating between 1.0 and 5.0
     public void setStarRating(double rating){
@@ -127,7 +141,7 @@ public class Supermarket {
         } else if(rating > 5.0){
             starRating = 5.0;
         } else {
-            starRating = Math.round(rating * 10.0) / 10.0;
+            starRating = rating;
         }
     }
 
@@ -176,6 +190,21 @@ public class Supermarket {
             dailyCosts += amount;
             bankAccount -= amount;
         }
+    }
+
+    public double payDebt(double amount){
+        if(amount > bankAccount){
+            amount = bankAccount;
+        }
+        if(amount > Math.abs(debt)){
+            amount = Math.abs(debt);
+        }
+        if(amount <= 0 || debt >= 0){
+            return 0;
+        }
+        bankAccount -= amount;
+        debt += amount;
+        return amount;
     }
 
     public boolean isGameOver(){
@@ -445,7 +474,7 @@ public class Supermarket {
                 shopping = false;
             }else{
                 int item = choice - 1;
-                int qty = Main.readInt("How many " + Shelf.getItemStr(item) + "? (0 to cancel): ", 0, 1000);
+                int qty = Main.readInt("How many " + Shelf.getItemStr(item) + "? (0 to cancel): ", 0, 10000);
                 if(qty > 0){
                     if (buyStock(item, qty)){
                         System.out.println("Bought "+qty+" "+Shelf.getItemStr(item)+".");
@@ -488,8 +517,8 @@ public class Supermarket {
     }
     //makes today's customers (dirty store under 50 scares half away)
     public Customer[] generateCustomers(){
-        int count = (int)(starRating * 4) + 2 + (int)(Math.random() * 5);
-        if (cleanliness < 50){
+        int count = (int)(starRating * CUSTOMERS_PER_STAR) + BASE_CUSTOMERS + (int)(Math.random() * RANDOM_CUSTOMERS);
+        if (cleanliness < DIRTY_LEVEL){
             count = count / 2;
             if(count < 1){
                 count = 1;
@@ -506,7 +535,8 @@ public class Supermarket {
     //one customer shops through every shelf; if no cashier they leave without buying
     public void customerShops(Customer c, boolean hasCashier){
         if(!hasCashier){
-            System.out.println(c.getName()+" had no cashier, put everything back, and left.");
+            turnedAway++;
+            setStarRating(starRating - NO_CASHIER_STAR_PENALTY);
             return;
         }
         double total = 0.0;
@@ -516,6 +546,9 @@ public class Supermarket {
             }
         }
         addIncome(total);
+        if(total > 0){
+            setStarRating(starRating + HAPPY_STAR_BONUS);
+        }
     }
     //checks if customer made a mess or threw a fit and calls janitor or security
     public void handleTrouble(Customer c){
@@ -523,16 +556,20 @@ public class Supermarket {
             Employee janitor = getRandomEmployee(Employee.JANITOR);
             if(janitor == null || !c.interact(janitor)){
                 changeCleanliness(-MESS_DIRT);
-                addLetter(new Letter(this, c));
-                System.out.println(c.getName()+" made a mess! Cleanliness is now "+cleanliness+"/100.");
+                messesToday++;
+                if(messesToday == 1){
+                    addLetter(new Letter(this, c));
+                }
             }
         }
         if(c.throwsFit()){
             Employee guard = getRandomEmployee(Employee.SECURITY);
             if(guard == null || !c.interact(guard)){
                 setStarRating(starRating - FIT_STAR_PENALTY);
-                addLetter(new Letter(this, c));
-                System.out.println(c.getName()+" threw a fit! Star rating is now "+starRating+".");
+                fitsToday++;
+                if(fitsToday == 1){
+                    addLetter(new Letter(this, c));
+                }
             }
         }
     }
@@ -546,15 +583,37 @@ public class Supermarket {
                     break;
                 }
                 if(shelves[j].getItemType() != Shelf.BLANK && shelves[j].getRoom() > 0){
-                    int moved = fillShelf(shelves[j], stocker.getStamina());
+                    int moved = fillShelf(shelves[j], stocker.getStamina() * ITEMS_PER_STAMINA);
                     if(moved > 0){
-                        stocker.useStamina(moved);
+                        stocker.useStamina((moved + ITEMS_PER_STAMINA - 1) / ITEMS_PER_STAMINA);
                     }
                 }
             }
         }
     }
-    //pays employee wages, shelf maintenance ($10 each), and daily mortgage ($300)
+    public void janitorsClean(){
+        Employee[] janitors = employeesHired[Employee.JANITOR];
+        if(janitors.length == 0){
+            return;
+        }
+        int before = cleanliness;
+        for(int i = 0; i < janitors.length; i++){
+            int dirt = 100 - cleanliness;
+            if(dirt <= 0){
+                break;
+            }
+            int work = (dirt + CLEAN_PER_STAMINA - 1) / CLEAN_PER_STAMINA;
+            if(work > janitors[i].getStamina()){
+                work = janitors[i].getStamina();
+            }
+            janitors[i].useStamina(work);
+            changeCleanliness(work * CLEAN_PER_STAMINA);
+        }
+        if(cleanliness > before){
+            System.out.println("Your janitors cleaned up the store. Cleanliness is now "+cleanliness+"/100.");
+        }
+    }
+    //pays employee wages, shelf maintenance ($10 each), and daily loan interest ($300)
     public void payBills(){
         int wages = 0;
         Employee[] all = getAllEmployees();
@@ -562,21 +621,17 @@ public class Supermarket {
             wages += all[i].getWage();
         }
         int maintenance = shelves.length * SHELF_MAINTENANCE;
-        double mortgage = 0.0;
+        double interest = 0.0;
         if(debt < 0){
-            mortgage = MORTGAGE_PAYMENT;
-            if(mortgage > Math.abs(debt)){
-                mortgage = Math.abs(debt);
-            }
-            debt += mortgage; //debt is negative so adding moves it toward 0
+            interest = LOAN_INTEREST;
         }
 
-        addCost(wages + maintenance + mortgage);
+        addCost(wages + maintenance + interest);
         System.out.println();
         System.out.println("Daily bills:");
         System.out.println("Wages: $"+wages);
         System.out.println("Shelf maintenance: $" + maintenance);
-        System.out.println("Mortgage: $"+Main.money(mortgage));
+        System.out.println("Loan interest: $"+Main.money(interest));
         //if bank goes negative add the shortage to debt
         if(bankAccount<0){
             double shortage = Math.abs(bankAccount);
@@ -606,6 +661,9 @@ public class Supermarket {
         Customer[] customers = generateCustomers();
         int capacity = getCashierCapacity();
         int served = 0;
+        turnedAway = 0;
+        messesToday = 0;
+        fitsToday = 0;
         System.out.println(customers.length+" customers visited today (cashier capacity: "+capacity+").");
 
         //4. each customer shops, causes trouble, and restockers refill
@@ -618,6 +676,21 @@ public class Supermarket {
             handleTrouble(customers[i]);
             restockWithStockers();
         }
+        if(turnedAway > 0){
+            System.out.println(turnedAway+" customers had no cashier, put everything back, and left. Hire more cashiers!");
+        }
+        if(messesToday > 0){
+            System.out.println("Customers made "+messesToday+" messes. Cleanliness is now "+cleanliness+"/100.");
+        }
+        if(fitsToday > 0){
+            System.out.println("Customers threw "+fitsToday+" fits.");
+        }
+        janitorsClean();
+        if(cleanliness < DIRTY_LEVEL){
+            setStarRating(starRating - (DIRTY_LEVEL - cleanliness) * DIRTY_STAR_PENALTY);
+            System.out.println("Your store is dirty and customers noticed. Hire janitors to clean it!");
+        }
+        System.out.println("Star rating is now "+getStarRating()+".");
 
         //5. pay bills and run insurance, crime, achievements, and quests
         payBills();
@@ -645,7 +718,7 @@ public class Supermarket {
         System.out.println(name+" (Day "+day+")");
         System.out.println("Bank balance: $" + Main.money(bankAccount));
         System.out.println("Debt owed: $"+Main.money(Math.abs(debt)));
-        System.out.println("Star rating: " + starRating + "/5.0");
+        System.out.println("Star rating: " + getStarRating() + "/5.0");
         System.out.println("Cleanliness: "+cleanliness+"/100");
         System.out.println("Employees: " + getNumEmployeesHired());
         System.out.println("Shelves: "+shelves.length+"/"+Shelf.MAX_SHELVES);

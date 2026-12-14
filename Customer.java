@@ -112,7 +112,7 @@ public class Customer extends Person{
             return 0; // decided not to buy
         }
 
-        // buys between 1 and (consumerism / 2) items, but not more than the shelf has
+        // buys between 1 and their consumerism, but not more than the shelf has
         int amount = (int) (Math.random() * consumerism) + 1;
         if (amount > s.getNumStock()) {
             amount = s.getNumStock();

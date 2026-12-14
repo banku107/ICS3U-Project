@@ -11,6 +11,7 @@ public class Employee extends Person {
     public static final int BASE_WAGE = 20;
     public static final int WAGE_PER_LEVEL = 10;
     public static final int STAMINA_PER_LEVEL = 10;
+    public static final int MIN_LEVEL = 1;
     public static final int MAX_LEVEL = 10;
     public static final int MIN_AGE = 16;
     public static final int MAX_AGE = 65;
@@ -35,7 +36,7 @@ public class Employee extends Person {
         }
         this.type = type;
 
-        this.level = 1;
+        this.level = MIN_LEVEL;
         setLevel(level);
         stamina = getMaxStamina();
         dayHired = 0;
@@ -62,7 +63,7 @@ public class Employee extends Person {
 
     // lvl has to be 1-10 or else nothing changes
     public void setLevel(int l) {
-        if (l >= 1 && l <= MAX_LEVEL) {
+        if (l >= MIN_LEVEL && l <= MAX_LEVEL) {
             level = l;
         }
         // if the lvl went down they cant keep more stamina then the new max

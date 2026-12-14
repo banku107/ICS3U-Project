@@ -4,6 +4,7 @@ import java.util.Random;
 //The mailbox is a Letter[] array so use addLetter/removeLetter
 //Example for integration of the code: mailBox = Letter.addLetter(mailBox, new Letter(this));
 
+//Class Letter
 public class Letter {
 
     public static final int LOAN_SHARK = 0;
@@ -12,21 +13,21 @@ public class Letter {
 
     private static final Random RNG = new Random();
 
-    // silly reminders
+    //Reminders for debt dialogue
     private static final String[] LOAN_DIALOGUE = {
             "It's the loan shark.\nI see that you are behind on debt.\nEnjoy your knees while they are still intact!",
             "I know you can't wait to hear from me.\nHave you ever felt your knees bend backwards 90 degrees?.\nYou may just experience that soon.\n Have a great day!",
             "Guess who's here, that's right, it's the loan shark.\n here is a friendly reminder to pay your debt!"
     };
 
-    // custner cinmopants
+    // Customer Complaints
     private static final String[] COMPLAINT_DIALOGUE = {
             "Man, your security sucks, they said that they were going to find my family and dox me or something like that",
             "YO FRIDGES TOO COLD MAN! HAD ME SHIVERN.\nUR LIGHTS TOO BRIGHT AND UR HEATER TOO HOT.\nMAN ALSO UR SECURITY IS STEALING MY STAMPS.",
             "Your store is nasty, too much garbage on the floor.\nI saw the janitor walk out of the bathroom without washing his hands\nEw."
     };
 
-    // job applications, each row lines up with the Employee type numbers (CASHIER = 0, RESTOCKER = 1 ...)
+    // job applications, each row lines up with the Employee type numbers
     private static final String[][] WORKER_DIALOGUE = {
             { // cashier
                     "I have extensive knowledge behind managing money for billion dollar companies.\nPrevious work experience: McDonald's Cashier",
@@ -45,6 +46,7 @@ public class Letter {
             }
     };
 
+    
     private final int type;
     private String title;
     private String sender;
@@ -53,7 +55,7 @@ public class Letter {
     private Employee applicant; // only for job applications
     private boolean hired;
 
-    // loan shark letter, tells you how much debt you have
+    // Shows current debt
     public Letter(Supermarket s) {
         type = LOAN_SHARK;
         title = "FRIENDLY REMINDER";
@@ -101,10 +103,11 @@ public class Letter {
         return applicant;
     }
 
+    //Getters
     public int getType() {
         return type;
     }
-
+    
     public String getTitle() {
         return title;
     }
@@ -157,7 +160,7 @@ public class Letter {
         return smaller;
     }
 
-    // random message from a list, any spot can get picked
+    // random message from a list
     private static String pick(String[] list) {
         return list[RNG.nextInt(list.length)];
     }

@@ -52,7 +52,6 @@ public class Employee extends Person {
         return level;
     }
 
-    // static so its shared, counts every employee ever made
     public static int getNumEmployees() {
         return numEmployees;
     }
@@ -68,7 +67,6 @@ public class Employee extends Person {
         }
     }
 
-    // give raise, stops at lvl 10
     public void levelUp() {
         if (level < MAX_LEVEL) {
             level++;
@@ -79,7 +77,6 @@ public class Employee extends Person {
         return type;
     }
 
-    // pay per day. lvl 1 is 30, goes up 10 every lvl
     public int getWage() {
         return BASE_WAGE + WAGE_PER_LEVEL * level;
     }
@@ -92,7 +89,6 @@ public class Employee extends Person {
         return stamina;
     }
 
-    // working uses up stamina, cant go under 0
     public void useStamina(int amount) {
         stamina -= amount;
         if (stamina < 0) {
@@ -100,12 +96,10 @@ public class Employee extends Person {
         }
     }
 
-    // full again for the next day
     public void resetStamina() {
         stamina = getMaxStamina();
     }
 
-    // turns the type number into the word
     public String getTypeStr() {
         if (type == CASHIER) {
             return "cashier";
@@ -122,7 +116,6 @@ public class Employee extends Person {
         return "unknown";
     }
 
-    // person info first then new job stuff added on
     @Override
     public String toString() {
         return super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina();

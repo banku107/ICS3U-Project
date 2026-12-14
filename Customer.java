@@ -88,4 +88,16 @@ public class Customer extends Person{
         }
         return TROUBLEMAKER;
     }
+
+    // dirtier customer = more chance of mess, true means they made a mess
+    public boolean makeMess() {
+        int roll = (int) (Math.random() * MAX_CLEANLINESS);
+        return roll >= getCleanliness();
+    }
+
+    // same thing as makeMess but with irritability 
+    public boolean throwsFit() {
+        int roll = (int) (Math.random() * MAX_CLEANLINESS);
+        return roll < irritability;
+    }
 }

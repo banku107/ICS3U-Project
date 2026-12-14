@@ -43,7 +43,7 @@ public class Achievement {
                 case FORWARDS_EVER:
                     return store.getDailyIncome()>store.getDailyCosts();
                 case RICH:
-                    return store.getBankAccount()>=5000;
+                    return store.getBankAccount()>=10000;
                 case JFS:
                     return store.getStarRating()>=5;
                 case BIG_TEAM:
@@ -114,8 +114,5 @@ public class Achievement {
             return box + " " + name + "-" + description + " ($"+reward+")";
             
         }
-
-
-
 
 }

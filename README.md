@@ -1,2 +1,2 @@
 # ICS3U-Project
-Vacation Simulator
+Supermarket  Simulator by Javis, Liam, Arush, Shiv

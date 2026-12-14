@@ -1,3 +1,68 @@
 public class Customer extends Person{
-    
+
+    private int consumerism;
+    private int irritability;
+    private int type;
+
+    public static final int AVERAGE_JOE = 0;
+    public static final int KAREN = 1;
+    public static final int HOBO = 2;
+    public static final int TROUBLEMAKER = 3;
+    public static final int MILLIONAIRE = 4;
+
+    public static final int MAX_AGE = 100;
+    public static final int GOOD_CHANCE_PER_STAR = 15;
+    public static final int MILLIONAIRE_ODDS = 5;
+    public static final int NUM_BAD_TYPES = 3;
+    public static final int BASE_SUCCESS = 50;
+    public static final int SUCCESS_PER_LEVEL = 5;
+    public static final int STAMINA_PER_JOB = 1;
+
+    // the type decides the name and all the stats
+    public Customer (int t) {
+
+        super();
+        type = t;
+
+        switch (t) {
+            case KAREN:
+                setName("Karen");
+                consumerism = 4;
+                irritability = 8;
+                setCleanliness(6);
+                break;
+
+            case HOBO:
+                setName("Hobo");
+                consumerism = 0;
+                irritability = 1;
+                setCleanliness(2);
+                break;
+
+            case TROUBLEMAKER:
+                setName("Troublemaker");
+                consumerism = 2;
+                irritability = 6;
+                setCleanliness(0);
+                break;
+
+            case MILLIONAIRE:
+                setName("Millionaire");
+                consumerism = 10;
+                irritability = 1;
+                setCleanliness(10);
+                break;
+
+            // anything else is average joe
+            default:
+                type = AVERAGE_JOE;
+                setName("Average Joe");
+                consumerism = 5;
+                irritability = 2;
+                setCleanliness(7);
+                break;
+        }
+
+        setAge((int) (Math.random() * MAX_AGE) + 1);
+    }
 }

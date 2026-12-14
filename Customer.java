@@ -100,4 +100,37 @@ public class Customer extends Person{
         int roll = (int) (Math.random() * MAX_CLEANLINESS);
         return roll < irritability;
     }
+
+    // janitor or security trys to deal with the customer, true if it worked
+    public boolean interact(Employee e) {
+        // too tired to do anything
+        if (e.getStamina() <= 0) {
+            return false;
+        }
+        e.useStamina(STAMINA_PER_JOB);
+
+        int chance = BASE_SUCCESS + SUCCESS_PER_LEVEL * e.getLevel();
+        int roll = (int) (Math.random() * 100);
+        return roll < chance;
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public int getConsumerism() {
+        return consumerism;
+    }
+
+    public void setConsumerism(int c) {
+        consumerism = c;
+    }
+
+    public int getIrritability() {
+        return irritability;
+    }
+
+    public void setIrritability(int i) {
+        irritability = i;
+    }
 }

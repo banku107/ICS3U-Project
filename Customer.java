@@ -18,6 +18,7 @@ public class Customer extends Person{
     public static final int SUCCESS_PER_LEVEL = 5;
     public static final int STAMINA_PER_JOB = 1;
     public static final int MAX_BUY_CHANCE = 95; // nobody is 100% sure to buy
+    public static final int TROUBLE_ROLL = 30;
 
     public Customer (int t) {
 
@@ -121,13 +122,14 @@ public class Customer extends Person{
     }
 
     // dirtier customer = more chance of mess, true means they made a mess
+    // rolls out of 30 now, out of 10 was way too many messes in one day
     public boolean makeMess() {
-        int roll = (int) (Math.random() * MAX_CLEANLINESS);
-        return roll >= getCleanliness();
+        int roll = (int) (Math.random() * TROUBLE_ROLL);
+        return roll < MAX_CLEANLINESS - getCleanliness();
     }
 
     public boolean throwsFit() {
-        int roll = (int) (Math.random() * MAX_CLEANLINESS);
+        int roll = (int) (Math.random() * TROUBLE_ROLL);
         return roll < irritability;
     }
 

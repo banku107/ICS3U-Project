@@ -18,7 +18,6 @@ public class Customer extends Person{
     public static final int SUCCESS_PER_LEVEL = 5;
     public static final int STAMINA_PER_JOB = 1;
 
-    // the type decides the name and all the stats
     public Customer (int t) {
 
         super();
@@ -95,7 +94,6 @@ public class Customer extends Person{
         return roll >= getCleanliness();
     }
 
-    // same thing as makeMess but with irritability 
     public boolean throwsFit() {
         int roll = (int) (Math.random() * MAX_CLEANLINESS);
         return roll < irritability;
@@ -103,7 +101,6 @@ public class Customer extends Person{
 
     // janitor or security trys to deal with the customer, true if it worked
     public boolean interact(Employee e) {
-        // too tired to do anything
         if (e.getStamina() <= 0) {
             return false;
         }

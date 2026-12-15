@@ -133,6 +133,11 @@ public class Employee extends Person {
         return "unknown";
     }
 
+    // quick version for the menus so it doesnt print the whole resume
+    public String shortInfo() {
+        return getName() + " the " + getTypeStr() + ", lvl " + level;
+    }
+
     @Override
     public String toString() {
         String record = "";

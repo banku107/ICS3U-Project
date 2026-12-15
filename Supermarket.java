@@ -73,7 +73,7 @@ public class Supermarket {
         }
 
         this.name = name;
-        bankAccount = 3000.0;
+        bankAccount = 1500.0; //starting money (tested: about 3 in 4 games winnable)
         debt = -50000.0;
         starRating = 3.0;
         cleanliness = 100;

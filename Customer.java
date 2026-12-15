@@ -18,6 +18,7 @@ public class Customer extends Person{
     public static final int SUCCESS_PER_LEVEL = 5;
     public static final int STAMINA_PER_JOB = 1;
     public static final int TROUBLE_ROLL = 30;
+    public static final int CONSUMERISM_PER_ITEM = 2;
 
     public Customer (int t) {
 
@@ -87,6 +88,30 @@ public class Customer extends Person{
             return HOBO;
         }
         return TROUBLEMAKER;
+    }
+
+    // customer takes stuff off one shelf, returns how much money they owe for it
+    // cheaper then market price = they buy more, more expensive = they buy less
+    public double buyItems(Shelf s) {
+        int item = s.getItemType();
+        if (item == Shelf.BLANK) {
+            return 0;
+        }
+
+        double price = Supermarket.getPrice(item);
+        double market = Supermarket.getMarketPrice(item);
+
+        // ratio is over 1 when im cheaper then market. its multiplied twice so price matters more
+        double ratio = market / price;
+        int amount = (int) (consumerism * ratio * ratio / CONSUMERISM_PER_ITEM);
+
+        // cant buy more then whats on the shelf
+        if (amount > s.getNumStock()) {
+            amount = s.getNumStock();
+        }
+
+        s.setNumStock(s.getNumStock() - amount);
+        return amount * price;
     }
 
     // dirtier customer = more chance of mess, true means they made a mess

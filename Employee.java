@@ -72,10 +72,13 @@ public class Employee extends Person {
         }
     }
 
-    public void levelUp() {
-        if (level < MAX_LEVEL) {
-            level++;
+    // true if they got the raise, false if they were already max lvl
+    public boolean levelUp() {
+        if (level >= MAX_LEVEL) {
+            return false;
         }
+        level++;
+        return true;
     }
 
     public boolean hasCriminalRecord() {

@@ -15,11 +15,13 @@ public class Employee extends Person {
     public static final int MAX_LEVEL = 10;
     public static final int MIN_AGE = 16;
     public static final int MAX_AGE = 65;
+    public static final int CRIMINAL_ODDS = 5;
 
     private int type;
     private int level;
     private int stamina;
     private int dayHired;
+    private boolean criminalRecord;
 
     // name type and level get passed in, age and cleanliness are random
     public Employee(String name, int type, int level) {
@@ -38,6 +40,15 @@ public class Employee extends Person {
         setLevel(level);
         stamina = getMaxStamina();
         dayHired = 0;
+
+        // 1 in 5 employees has a criminal record
+        int recordRoll = (int) (Math.random() * CRIMINAL_ODDS);
+        if (recordRoll == 0) {
+            criminalRecord = true;
+        }
+        else {
+            criminalRecord = false;
+        }
         numEmployees++;
     }
 
@@ -75,6 +86,10 @@ public class Employee extends Person {
         }
         level++;
         return true;
+    }
+
+    public boolean hasCriminalRecord() {
+        return criminalRecord;
     }
 
     public int getEmployeeType() {
@@ -132,6 +147,10 @@ public class Employee extends Person {
 
     @Override
     public String toString() {
-        return super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina();
+        String info = super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina();
+        if (criminalRecord) {
+            info += ", has a criminal record";
+        }
+        return info;
     }
 }

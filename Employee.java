@@ -113,11 +113,6 @@ public class Employee extends Person {
     }
 
     public String getTypeStr() {
-        return getTypeStr(type);
-    }
-
-    // static version so Main can turn any type number into the word
-    public static String getTypeStr(int type) {
         if (type == CASHIER) {
             return "cashier";
         }

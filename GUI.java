@@ -65,11 +65,11 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     public GUI(Supermarket store) {
         this.store = store;
 
-        floor = new ImageIcon("Images/store_floor.png").getImage();
-        shelfTop = new ImageIcon("Images/shelf_top.png").getImage();
-        shelfTopFlipped = new ImageIcon("Images/shelf_top_flipped.png").getImage();
-        register = new ImageIcon("Images/register.png").getImage();
-        shelfFront = new ImageIcon("Images/shelf_front.png").getImage();
+        floor = new ImageIcon("store_floor.png").getImage();
+        shelfTop = new ImageIcon("shelf_top.png").getImage();
+        shelfTopFlipped = new ImageIcon("shelf_top_flipped.png").getImage();
+        register = new ImageIcon("register.png").getImage();
+        shelfFront = new ImageIcon("shelf_front.png").getImage();
         for (int i = 0; i < Shelf.NUM_ITEMS; i++) {
             food[i] = new ImageIcon("Food Sprites/png/" + FOOD_FILES[i] + ".png").getImage();
         }
@@ -302,6 +302,8 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     public void mouseExited(MouseEvent e) {
     }
 
+
+
     private void pickFood(int type) {
         if (selectedShelf.getItemType() != type) {
             store.emptyShelf(selectedShelf);
@@ -309,6 +311,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
             store.fillShelf(selectedShelf, selectedShelf.getRoom());
         }
     }
+
 
     private void buyFood(int amount) {
         if (amount <= 0) {
@@ -321,6 +324,9 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         }
     }
 
+
+
+
     private void buyShelf() {
         int price = Shelf.getNextShelfPrice();
         if (store.getBankAccount() < price) {
@@ -330,6 +336,8 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
             store.addShelf();
         }
     }
+
+
 
     private void openStore() {
         store.openStore();
@@ -347,6 +355,8 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
                     + ". The loan sharks are here!\nYou lasted " + Supermarket.getDay() + " days.");
         }
     }
+
+
 
     private void checkMail() {
         Letter[] mail = store.getMailbox();
@@ -369,6 +379,8 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         }
     }
 
+
+
     private void hire(Letter letter) {
         Employee applicant = letter.getApplicant();
         if (store.canHire(applicant)) {
@@ -380,6 +392,9 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
                     "Mail", JOptionPane.PLAIN_MESSAGE);
         }
     }
+
+
+
 
     private void payDebt() {
         String answer = JOptionPane.showInputDialog(this, "You owe $" + Main.money(Math.abs(store.getDebt()))
@@ -398,11 +413,16 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         }
     }
 
+
+
+
     private void endGame(String message) {
         JOptionPane.showMessageDialog(this, message);
         System.exit(0);
     }
 
+
+    //main method and allows launch of game
     public static void main(String[] args) {
         String name = JOptionPane.showInputDialog("You just inherited a supermarket and $50,000 of debt.\n"
                 + "Pay it off before it reaches $100,000. Good luck!\n\n"

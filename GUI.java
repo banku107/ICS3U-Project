@@ -51,10 +51,11 @@ public class GUI implements ActionListener {
 
     // call this after anything changes or the screen wont update
     public void refresh() {
-        String stats = "  Day " + Supermarket.getDay() + "    Bank: $" + String.format("%.2f", store.getBankAccount())
-                + "    Debt: $" + String.format("%.2f", Math.abs(store.getDebt()))
-                + "    Stars: " + String.format("%.1f", store.getStarRating())
-                + "    Cleanliness: " + store.getCleanliness() + "/100";
+        String stats = " Day " + Supermarket.getDay();
+        stats += " | Bank: $" + String.format("%.2f", store.getBankAccount());
+        stats += " | Debt: $" + String.format("%.2f", Math.abs(store.getDebt()));
+        stats += " | Stars: " + String.format("%.1f", store.getStarRating());
+        stats += " | Cleanliness: " + store.getCleanliness() + "/100";
         statsLabel.setText(stats);
 
         Shelf[] shelves = store.getShelves();

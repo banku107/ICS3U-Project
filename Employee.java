@@ -133,11 +133,6 @@ public class Employee extends Person {
         return "unknown";
     }
 
-    // short one line version for menus, like "Bob (cashier, level 2)"
-    public String shortInfo() {
-        return getName() + " (" + getTypeStr() + ", level " + level + ")";
-    }
-
     @Override
     public String toString() {
         String record = "";

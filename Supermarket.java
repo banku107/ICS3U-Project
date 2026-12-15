@@ -34,8 +34,9 @@ public class Supermarket {
     public static final int GAME_OVER_DEBT = -100000;
     //names for random job applicants
     private static final String[] APPLICANT_NAMES = {
-        "Jeff", "Nimansh", "Xi", "Trump", "Biden", "Joe", "Cornelius",
-        "Hubert", "Javis", "Arush", "Shiv", "Liam"
+        "Jeff", "Nimansh", "Xi", "Avik", "Amy", "James", "Cornelius",
+        "Hubert", "Javis", "Arush", "Shiv", "Liam", "Yifan Peng",
+            "Jordan", "Marika", "Chris"
     };
     //shared day counter and prices set by the player
     private static int day = 0;

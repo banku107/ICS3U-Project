@@ -39,10 +39,10 @@ public  class Quest {
 
     if(type == MONEY){
             //500 to 1500 more than they have at the moment and is rounded to nearest 100
-            target = Math.round((store.getBankAccount()+500+Math.random()*1000)*100)*100;
+            target = Math.round((store.getBankAccount()+500+Math.random()*1000)/100)*100;
 
     }else if (type == STARS){
-            target = store.getStarRating();
+            target = store.getStarRating()+0.5; // half a star better than now
             if(target>5){
                 target = 5;
             }
@@ -72,7 +72,7 @@ public  class Quest {
         if(type == MONEY){
             return "Have $"+(int)target+ " in your account";
         }else if(type == STARS){
-            return "Reach" + target + "stars";
+            return "Reach " + target + " stars";
         }else if(type == HIRE){
             return "Have "+(int)target+" employees";
         }else{

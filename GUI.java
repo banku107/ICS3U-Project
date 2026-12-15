@@ -140,6 +140,7 @@ public class GUI extends JPanel {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
         gui.welcome();
+        Sound.startMusic();
         return frame;
     }
 
@@ -517,8 +518,9 @@ public class GUI extends JPanel {
             g.fillRect(r.x, r.y, r.width, 3);
             centerText(g, b.label.get(), r.x + r.width / 2, r.y + 26, BUTTON_FONT, CREAM);
         }
-        centerText(g, "Click a shelf to stock it", SIDE_X + SIDE_W / 2, H - 46, SMALL_FONT, LOG_OLD);
-        centerText(g, "Mouse wheel scrolls the log", SIDE_X + SIDE_W / 2, H - 28, SMALL_FONT, LOG_OLD);
+        centerText(g, "Click a shelf to stock it", SIDE_X + SIDE_W / 2, H - 58, SMALL_FONT, LOG_OLD);
+        centerText(g, "Mouse wheel scrolls the log", SIDE_X + SIDE_W / 2, H - 40, SMALL_FONT, LOG_OLD);
+        centerText(g, "M turns the music on/off", SIDE_X + SIDE_W / 2, H - 22, SMALL_FONT, LOG_OLD);
     }
 
     private void centerText(Graphics2D g, String text, int centerX, int baseline, Font font, Color color) {
@@ -612,11 +614,12 @@ public class GUI extends JPanel {
         addButton(() -> store.getInsurance().isInsured() ? "Insurance: ON" : "Insurance: OFF", this::insuranceDialog, false);
         addButton(() -> "Pay Debt", this::payDebtDialog, false);
         addButton(() -> isFullscreen() ? "Windowed (Esc)" : "Fullscreen (F11)", this::toggleFullscreen, false);
+        addButton(() -> Sound.isMusicOn() ? "Music: ON" : "Music: OFF", this::toggleMusic, false);
         addButton(() -> "Quit", this::quit, false);
     }
 
     private void addButton(Supplier<String> label, Runnable action, boolean main) {
-        int y = BAR_H + 12 + buttons.size() * 48;
+        int y = BAR_H + 12 + buttons.size() * 46;
         buttons.add(new GameButton(new Rectangle(SIDE_X + 12, y, SIDE_W - 24, 40), label, action, main));
     }
 
@@ -655,6 +658,7 @@ public class GUI extends JPanel {
         addMouseMotionListener(mouse);
         addMouseWheelListener(mouse);
         bindKey(KeyEvent.VK_F11, "fullscreen", this::toggleFullscreen);
+        bindKey(KeyEvent.VK_M, "music", this::toggleMusic);
         bindKey(KeyEvent.VK_ESCAPE, "windowed", () -> {
             if (isFullscreen()) {
                 toggleFullscreen();
@@ -861,6 +865,7 @@ public class GUI extends JPanel {
     }
 
     private void endGame(String title, String message) {
+        Sound.stopMusic();
         repaint();
         JOptionPane.showMessageDialog(this, message, title, JOptionPane.INFORMATION_MESSAGE);
         System.exit(0);
@@ -1060,6 +1065,11 @@ public class GUI extends JPanel {
         if (JOptionPane.showConfirmDialog(this, "Quit the game?", "Quit", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
             System.exit(0);
         }
+    }
+
+    void toggleMusic() {
+        Sound.toggleMusic();
+        repaint();
     }
 
     boolean isFullscreen() {

@@ -32,6 +32,7 @@ public class Supermarket {
     public static final int SHELF_MAINTENANCE = 10;
     public static final int LOAN_INTEREST = 300;
     public static final int GAME_OVER_DEBT = -100000;
+    public static final int MAX_CASHIERS = 3;
     //names for random job applicants
     private static final String[] APPLICANT_NAMES = {
         "Jeff", "Nimansh", "Xi", "Avik", "Amy", "James", "Cornelius",
@@ -284,6 +285,10 @@ public class Supermarket {
 
     public Employee[] getEmployeesOfType(int type){
         return employeesHired[type];
+    }
+
+    public boolean canHire(Employee e){
+        return e.getEmployeeType() != Employee.CASHIER || employeesHired[Employee.CASHIER].length < MAX_CASHIERS;
     }
 
     public int getNumEmployeesHired(){

@@ -23,9 +23,14 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     public static final int[] SHELF_Y = {108, 230, 290, 412};
     public static final int[] REGISTER_X = {185, 498, 811};
     public static final int REGISTER_Y = 530;
+    public static final int REGISTER_W = 233;
+    public static final int REGISTER_H = 140;
     public static final int[] FOOD_X = {198, 266, 335, 403, 472};
     public static final int[] FOOD_Y = {182, 303, 414, 525};
     public static final int FOOD_SIZE = 60;
+    public static final int ICON_SIZE = 32;
+    public static final int SHELF_FRONT_W = 470;
+    public static final int SHELF_FRONT_H = 560;
     public static final double ITEMS_PER_PICTURE = 5.0;
 
     public static final String[] FOOD_FILES = {"apple", "tomato", "milk", "chicken_leg", "eggs", "potato", "bread",
@@ -108,6 +113,8 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         button.setFont(BOLD_FONT);
         button.setBackground(BROWN);
         button.setForeground(Color.WHITE);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
         button.setFocusPainted(false);
         button.addActionListener(this);
         add(button);
@@ -161,7 +168,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     }
 
     private void drawStore(Graphics g) {
-        g.drawImage(floor, 0, 0, this);
+        g.drawImage(floor, 0, 0, WIDTH, HEIGHT, this);
 
         Shelf[] shelves = store.getShelves();
         g.setFont(SMALL_FONT);
@@ -171,9 +178,9 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
             int x = SHELF_X[column];
             int y = SHELF_Y[row];
             if (row == 0 || row == 2) {
-                g.drawImage(shelfTopFlipped, x, y, this);
+                g.drawImage(shelfTopFlipped, x, y, SHELF_W, SHELF_H, this);
             } else {
-                g.drawImage(shelfTop, x, y, this);
+                g.drawImage(shelfTop, x, y, SHELF_W, SHELF_H, this);
             }
             g.setColor(DARK);
             g.fillRect(x + 40, y + 11, 96, 36);
@@ -182,7 +189,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
             if (type == Shelf.BLANK) {
                 g.drawString("Empty", x + 69, y + 34);
             } else {
-                g.drawImage(food[type], x + 44, y + 13, this);
+                g.drawImage(food[type], x + 44, y + 13, ICON_SIZE, ICON_SIZE, this);
                 g.drawString(shelves[i].getNumStock() + "/" + Shelf.MAX_STOCK_PER_SHELF, x + 82, y + 34);
             }
         }
@@ -198,7 +205,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
 
         Employee[] cashiers = store.getEmployeesOfType(Employee.CASHIER);
         for (int i = 0; i < cashiers.length && i < Supermarket.MAX_CASHIERS; i++) {
-            g.drawImage(register, REGISTER_X[i], REGISTER_Y, this);
+            g.drawImage(register, REGISTER_X[i], REGISTER_Y, REGISTER_W, REGISTER_H, this);
             g.setColor(DARK);
             g.drawString(cashiers[i].getName() + " (level " + cashiers[i].getLevel() + ")", REGISTER_X[i] + 80, REGISTER_Y + 85);
         }
@@ -222,7 +229,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         g.fillRect(90, 50, 1100, 630);
         g.setColor(Color.WHITE);
         g.fillRect(110, 70, 490, 590);
-        g.drawImage(shelfFront, 120, 80, this);
+        g.drawImage(shelfFront, 120, 80, SHELF_FRONT_W, SHELF_FRONT_H, this);
 
         int type = selectedShelf.getItemType();
         if (type != Shelf.BLANK) {

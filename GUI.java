@@ -415,6 +415,11 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         if (answer == null) {
             return;
         }
+        // typing the secret code here opens the dev menu
+        if (DevMenu.isCode(answer)) {
+            DevMenu.open(store);
+            return;
+        }
         try {
             double paid = store.payDebt(Double.parseDouble(answer));
             JOptionPane.showMessageDialog(this, "<html>You paid " + COIN + " " + Main.money(paid) + ".</html>");

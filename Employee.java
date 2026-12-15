@@ -11,10 +11,11 @@ public class Employee extends Person {
     public static final int BASE_WAGE = 20;
     public static final int WAGE_PER_LEVEL = 10;
     public static final int STAMINA_PER_LEVEL = 10;
+    public static final int MIN_LEVEL = 1;
     public static final int MAX_LEVEL = 10;
     public static final int MIN_AGE = 16;
     public static final int MAX_AGE = 65;
-    public static final int CRIMINAL_ODDS = 5; // 1 in 5 people have a criminal record
+    public static final int CRIMINAL_ODDS = 5;
 
     private int type;
     private int level;
@@ -35,12 +36,19 @@ public class Employee extends Person {
         }
         this.type = type;
 
-        this.level = 1;
+        this.level = MIN_LEVEL;
         setLevel(level);
         stamina = getMaxStamina();
         dayHired = 0;
-        // random chance this person has a criminal record
-        criminalRecord = (int) (Math.random() * CRIMINAL_ODDS) == 0;
+
+        // 1 in 5 employees has a criminal record
+        int recordRoll = (int) (Math.random() * CRIMINAL_ODDS);
+        if (recordRoll == 0) {
+            criminalRecord = true;
+        }
+        else {
+            criminalRecord = false;
+        }
         numEmployees++;
     }
 
@@ -62,7 +70,7 @@ public class Employee extends Person {
 
     // lvl has to be 1-10 or else nothing changes
     public void setLevel(int l) {
-        if (l >= 1 && l <= MAX_LEVEL) {
+        if (l >= MIN_LEVEL && l <= MAX_LEVEL) {
             level = l;
         }
         // if the lvl went down they cant keep more stamina then the new max
@@ -71,13 +79,13 @@ public class Employee extends Person {
         }
     }
 
-    // give raise, stops at lvl 10. returns false if they were already max lvl
+    // true if they got the raise, false if they were already max lvl
     public boolean levelUp() {
-        if (level < MAX_LEVEL) {
-            level++;
-            return true;
+        if (level >= MAX_LEVEL) {
+            return false;
         }
-        return false;
+        level++;
+        return true;
     }
 
     public boolean hasCriminalRecord() {
@@ -115,7 +123,7 @@ public class Employee extends Person {
         return getTypeStr(type);
     }
 
-    // static version so Main can turn any type number into the word
+    // same thing but you give it the type number, so it works without a employee
     public static String getTypeStr(int type) {
         if (type == CASHIER) {
             return "cashier";
@@ -132,17 +140,17 @@ public class Employee extends Person {
         return "unknown";
     }
 
-    // short one line version for menus, like "Bob (cashier, level 2)"
+    // quick version for the menus so it doesnt print the whole resume
     public String shortInfo() {
-        return getName() + " (" + getTypeStr() + ", level " + level + ")";
+        return getName() + " the " + getTypeStr() + ", lvl " + level;
     }
 
     @Override
     public String toString() {
-        String record = "";
+        String info = super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina();
         if (criminalRecord) {
-            record = ", HAS A CRIMINAL RECORD";
+            info += ", has a criminal record";
         }
-        return super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina() + record;
+        return info;
     }
 }

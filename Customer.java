@@ -17,7 +17,8 @@ public class Customer extends Person{
     public static final int BASE_SUCCESS = 50;
     public static final int SUCCESS_PER_LEVEL = 5;
     public static final int STAMINA_PER_JOB = 1;
-    public static final int MAX_BUY_CHANCE = 95; // nobody is 100% sure to buy
+    public static final int TROUBLE_ROLL = 30;
+    public static final int CONSUMERISM_PER_ITEM = 2;
 
     public Customer (int t) {
 
@@ -89,45 +90,39 @@ public class Customer extends Person{
         return TROUBLEMAKER;
     }
 
-    // customer looks at one shelf and maybe buys some of it.
-    // more consumerism = more likely to buy and buys more.
-    // cheaper than market price = more likely to buy, pricier = less likely.
-    // takes the items off the shelf and returns how much they paid
+    // customer takes stuff off one shelf, returns how much money they owe for it
+    // cheaper then market price = they buy more, more expensive = they buy less
     public double buyItems(Shelf s) {
-        if (consumerism <= 0 || s.getItemType() == Shelf.BLANK || s.getNumStock() == 0) {
+        int item = s.getItemType();
+        if (item == Shelf.BLANK) {
             return 0;
         }
 
-        double price = Supermarket.getPrice(s.getItemType());
-        double market = Supermarket.getMarketPrice(s.getItemType());
+        double price = Supermarket.getPrice(item);
+        double market = Supermarket.getMarketPrice(item);
 
-        // starts at consumerism x 10 (average joe = 50%), then scaled by how good the price is
-        int chance = (int) (consumerism * 10 * (market / price));
-        if (chance > MAX_BUY_CHANCE) {
-            chance = MAX_BUY_CHANCE;
-        }
-        int roll = (int) (Math.random() * 100);
-        if (roll >= chance) {
-            return 0; // decided not to buy
-        }
+        // ratio is over 1 when im cheaper then market. its multiplied twice so price matters more
+        double ratio = market / price;
+        int amount = (int) (consumerism * ratio * ratio / CONSUMERISM_PER_ITEM);
 
-        // buys between 1 and (consumerism / 2) items, but not more than the shelf has
-        int amount = (int) (Math.random() * (consumerism / 2)) + 1;
+        // cant buy more then whats on the shelf
         if (amount > s.getNumStock()) {
             amount = s.getNumStock();
         }
+
         s.setNumStock(s.getNumStock() - amount);
         return amount * price;
     }
 
     // dirtier customer = more chance of mess, true means they made a mess
+    // rolls out of 30 now, out of 10 was way too many messes in one day
     public boolean makeMess() {
-        int roll = (int) (Math.random() * MAX_CLEANLINESS);
-        return roll >= getCleanliness();
+        int roll = (int) (Math.random() * TROUBLE_ROLL);
+        return roll < MAX_CLEANLINESS - getCleanliness();
     }
 
     public boolean throwsFit() {
-        int roll = (int) (Math.random() * MAX_CLEANLINESS);
+        int roll = (int) (Math.random() * TROUBLE_ROLL);
         return roll < irritability;
     }
 

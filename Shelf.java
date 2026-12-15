@@ -11,11 +11,21 @@ public class Shelf {
     public static final int EGGS = 4;
     public static final int POTATO = 5;
     public static final int BREAD = 6;
-    public static final int NUM_ITEMS = 7;
+    public static final int BANANA = 7;
+    public static final int BROCCOLI = 8;
+    public static final int BUTTER = 9;
+    public static final int CARROT = 10;
+    public static final int CEREAL = 11;
+    public static final int CHEESE = 12;
+    public static final int FISH = 13;
+    public static final int JAM = 14;
+    public static final int ORANGE_JUICE = 15;
+    public static final int NUM_ITEMS = 16;
     public static final int BLANK = -1;
 
     public static final int MAX_SHELVES = 20;
-    public static final int MAX_STOCK_PER_SHELF = 20;
+    public static final int MAX_STOCK_PER_SHELF = 100;
+    public static final int SLOTS_SHOWN = 20;
 
     //shared counters for shelf IDs and how many shelves were bought
     private static int totalShelves = 0;
@@ -81,11 +91,20 @@ public class Shelf {
             case EGGS: return "Eggs";
             case POTATO: return "Potato";
             case BREAD: return "Bread";
+            case BANANA: return "Banana";
+            case BROCCOLI: return "Broccoli";
+            case BUTTER: return "Butter";
+            case CARROT: return "Carrot";
+            case CEREAL: return "Cereal";
+            case CHEESE: return "Cheese";
+            case FISH: return "Fish";
+            case JAM: return "Jam";
+            case ORANGE_JUICE: return "Orange Juice";
             case BLANK: return "Nothing";
             default: return "Unknown";
         }
     }
-    //sets which item this shelf holds (BLANK or 0 to 6)
+    //sets which item this shelf holds (BLANK or 0 to 15)
     public void setItemType(int iType){
         if (iType == BLANK){
             itemType = BLANK;
@@ -108,8 +127,10 @@ public class Shelf {
     @Override
     public String toString(){
         String slots = "";
-        for (int i = 0; i<MAX_STOCK_PER_SHELF; i++){
-            if(i < numStock){
+        int perSlot = MAX_STOCK_PER_SHELF / SLOTS_SHOWN;
+        int filled = (numStock + perSlot - 1) / perSlot;
+        for (int i = 0; i<SLOTS_SHOWN; i++){
+            if(i < filled){
                 slots += "[X]";
             }else{
                 slots += "[ ]";

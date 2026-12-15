@@ -23,7 +23,7 @@ public class Letter {
 
     // Customer Complaints
     private static final String[] COMPLAINT_DIALOGUE = {
-            "Man, your security sucks, they said that they were going to find my family and dox me or something like that",
+            "Man, your security sucks, they said that they are from Dagestan and they are going to beat me up or something like that",
             "YO FRIDGES TOO COLD MAN! HAD ME SHIVERN.\nUR LIGHTS TOO BRIGHT AND UR HEATER TOO HOT.\nMAN ALSO UR SECURITY IS STEALING MY STAMPS.",
             "Your store is nasty, too much garbage on the floor.\nI saw the janitor walk out of the bathroom without washing his hands\nEw."
     };
@@ -92,7 +92,7 @@ public class Letter {
 
     // every letter gets the same date, greeting and sign off
     private String build(Supermarket s, String body, String signOff) {
-        return "DATE: Day " + Supermarket.getDay() + "\n\nDear " + s.getName() + ",\n\n" + body + "\n\n" + signOff + "\n" + sender;
+        return "DATE: Day " + Supermarket.getDay() + "\n\nAddressed to " + s.getName() + ",\n\n" + body + "\n\n" + signOff + "\n" + sender;
     }
 
     // gives back the whole letter to print and marks it as read

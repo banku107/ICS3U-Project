@@ -2,10 +2,10 @@ public class Achievement {
         public static final int FORWARDS_EVER = 0; //  ID for each achievement
         public static final int RICH = 1;
         public static final int JFS = 2; // just for stars
-        public static final int BIG_TEAM = 3;
-        public static final int SURVIVOR = 4;
-        public static final int DEBT_DESTROYER = 5;
-        public static final int SHELF_MAXXER = 6;
+        public static final int BIG_TEAM = 3; // for hiring max employees
+        public static final int SURVIVOR = 4; // for surviving for a whole month with the store
+        public static final int DEBT_DESTROYER = 5; // paying off 10k in debt
+        public static final int SHELF_MAXXER = 6; // have 10 shelves
 
         private int id;
         private String name;

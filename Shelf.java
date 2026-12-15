@@ -23,7 +23,7 @@ public class Shelf {
     public static final int NUM_ITEMS = 16;
     public static final int BLANK = -1;
 
-    public static final int MAX_SHELVES = 20;
+    public static final int MAX_SHELVES = 16;
     public static final int MAX_STOCK_PER_SHELF = 100;
     public static final int SLOTS_SHOWN = 20;
 

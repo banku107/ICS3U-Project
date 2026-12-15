@@ -18,7 +18,7 @@ public class DevMenu {
 
     // shows the menu with a button for each cheat, keeps coming back until they close it
     public static void open(Supermarket store) {
-        String lastThing = "Extra sussy mode activated, welcome back Shiv";
+        String lastThing = "Elite hax activated 💀";
         int choice = showMenu(store, lastThing);
 
         // -1 is what you get when they press the X
@@ -36,7 +36,7 @@ public class DevMenu {
         text += "Mail: " + store.getMailbox().length + "\n\n";
         text += lastThing;
 
-        return JOptionPane.showOptionDialog(null, text, "Drippy Sussy Haxxx", JOptionPane.DEFAULT_OPTION,
+        return JOptionPane.showOptionDialog(null, text, "Shiv's Xtra SUSSY Mode", JOptionPane.DEFAULT_OPTION,
                 JOptionPane.PLAIN_MESSAGE, null, BUTTONS, BUTTONS[CLOSE]);
     }
 

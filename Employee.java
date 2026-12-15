@@ -113,6 +113,11 @@ public class Employee extends Person {
     }
 
     public String getTypeStr() {
+        return getTypeStr(type);
+    }
+
+    // same thing but you give it the type number, so it works without a employee
+    public static String getTypeStr(int type) {
         if (type == CASHIER) {
             return "cashier";
         }

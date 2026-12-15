@@ -6,6 +6,7 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
@@ -57,6 +58,10 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     private Image register;
     private Image shelfFront;
     private Image[] food = new Image[Shelf.NUM_ITEMS];
+    private Image nbuck; //the Nbuck coin that replaces the dollar sign
+
+    //the coin as an HTML image, for buttons and pop-up messages
+    public static final String COIN = "<img src='" + new java.io.File("nbuck.png").toURI() + "' width='18' height='18'>";
 
     private JButton openButton;
     private JButton buyShelfButton;
@@ -75,6 +80,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         shelfTopFlipped = new ImageIcon("shelf_top_flipped.png").getImage();
         register = new ImageIcon("register.png").getImage();
         shelfFront = new ImageIcon("shelf_front.png").getImage();
+        nbuck = new ImageIcon("nbuck.png").getImage();
         for (int i = 0; i < Shelf.NUM_ITEMS; i++) {
             food[i] = new ImageIcon("Food Sprites/png/" + FOOD_FILES[i] + ".png").getImage();
         }
@@ -135,7 +141,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         }
 
         if (store.getShelves().length < Shelf.MAX_SHELVES) {
-            buyShelfButton.setText("Buy Shelf ($" + Shelf.getNextShelfPrice() + ")");
+            buyShelfButton.setText("<html>Buy Shelf (" + COIN + " " + Shelf.getNextShelfPrice() + ")</html>");
         } else {
             buyShelfButton.setText("Shelves Full");
             buyShelfButton.setEnabled(false);
@@ -200,7 +206,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
             g.setColor(CREAM);
             g.fillRect(x, y, SHELF_W, SHELF_H);
             g.setColor(DARK);
-            g.drawString("Next shelf: $" + Shelf.getNextShelfPrice(), x + 38, y + 34);
+            drawMoney(g, "Next shelf: ", "" + Shelf.getNextShelfPrice(), "", x + 38, y + 34);
         }
 
         Employee[] cashiers = store.getEmployeesOfType(Employee.CASHIER);
@@ -216,8 +222,8 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         g.setFont(BOLD_FONT);
         g.drawString(store.getName(), 16, 24);
         g.drawString("Day " + Supermarket.getDay(), 300, 24);
-        g.drawString("Bank: $" + Main.money(store.getBankAccount()), 400, 24);
-        g.drawString("Debt: $" + Main.money(Math.abs(store.getDebt())), 600, 24);
+        drawMoney(g, "Bank: ", Main.money(store.getBankAccount()), "", 400, 24);
+        drawMoney(g, "Debt: ", Main.money(Math.abs(store.getDebt())), "", 600, 24);
         g.drawString("Rating: " + store.getStarRating() + " stars", 820, 24);
         g.drawString("Clean: " + store.getCleanliness() + "/100", 1000, 24);
     }
@@ -248,8 +254,8 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         } else {
             g.drawString("Holds: " + Shelf.getItemStr(type), 640, 150);
             g.drawString("On shelf: " + selectedShelf.getNumStock() + " / " + Shelf.MAX_STOCK_PER_SHELF, 640, 180);
-            g.drawString("BulkMart cost: $" + Main.money(Supermarket.getSupplierPrice(type)) + " each", 640, 210);
-            g.drawString("Customers pay: $" + Main.money(Supermarket.getPrice(type)) + " each", 640, 240);
+            drawMoney(g, "BulkMart cost: ", Main.money(Supermarket.getSupplierPrice(type)), " each", 640, 210);
+            drawMoney(g, "Customers pay: ", Main.money(Supermarket.getPrice(type)), " each", 640, 240);
         }
         g.drawString("Pick a food for this shelf:", 640, 278);
     }
@@ -337,7 +343,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     private void buyShelf() {
         int price = Shelf.getNextShelfPrice();
         if (store.getBankAccount() < price) {
-            JOptionPane.showMessageDialog(this, "You need $" + price + " to buy a shelf.");
+            JOptionPane.showMessageDialog(this, "<html>You need " + COIN + " " + price + " to buy a shelf.</html>");
         } else {
             store.setBankAccount(store.getBankAccount() - price);
             store.addShelf();
@@ -349,17 +355,17 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     private void openStore() {
         store.openStore();
         double profit = store.getDailyIncome() - store.getDailyCosts();
-        String summary = "Day " + Supermarket.getDay() + " is over!\n\n"
-                + "Income: $" + Main.money(store.getDailyIncome()) + "\n"
-                + "Costs: $" + Main.money(store.getDailyCosts()) + "\n"
-                + "Profit: $" + Main.money(profit) + "\n\n"
-                + "Rating: " + store.getStarRating() + " stars\n"
-                + "Cleanliness: " + store.getCleanliness() + "/100\n"
-                + "Letters in your mailbox: " + store.getMailbox().length;
+        String summary = "<html>Day " + Supermarket.getDay() + " is over!<br><br>"
+                + "Income: " + COIN + " " + Main.money(store.getDailyIncome()) + "<br>"
+                + "Costs: " + COIN + " " + Main.money(store.getDailyCosts()) + "<br>"
+                + "Profit: " + COIN + " " + Main.money(profit) + "<br><br>"
+                + "Rating: " + store.getStarRating() + " stars<br>"
+                + "Cleanliness: " + store.getCleanliness() + "/100<br>"
+                + "Letters in your mailbox: " + store.getMailbox().length + "</html>";
         JOptionPane.showMessageDialog(this, summary);
         if (store.isGameOver()) {
-            endGame("GAME OVER\nYour debt reached $" + Main.money(Math.abs(store.getDebt()))
-                    + ". The loan sharks are here!\nYou lasted " + Supermarket.getDay() + " days.");
+            endGame("<html>GAME OVER<br>Your debt reached " + COIN + " " + Main.money(Math.abs(store.getDebt()))
+                    + ". The loan sharks are here!<br>You lasted " + Supermarket.getDay() + " days.</html>");
         }
     }
 
@@ -404,14 +410,14 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
 
 
     private void payDebt() {
-        String answer = JOptionPane.showInputDialog(this, "You owe $" + Main.money(Math.abs(store.getDebt()))
-                + " and have $" + Main.money(store.getBankAccount()) + ".\nHow much do you want to pay?");
+        String answer = JOptionPane.showInputDialog(this, "<html>You owe " + COIN + " " + Main.money(Math.abs(store.getDebt()))
+                + " and have " + COIN + " " + Main.money(store.getBankAccount()) + ".<br>How much do you want to pay?</html>");
         if (answer == null) {
             return;
         }
         try {
             double paid = store.payDebt(Double.parseDouble(answer));
-            JOptionPane.showMessageDialog(this, "You paid $" + Main.money(paid) + ".");
+            JOptionPane.showMessageDialog(this, "<html>You paid " + COIN + " " + Main.money(paid) + ".</html>");
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "Please type a number.");
         }
@@ -423,6 +429,17 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
 
 
 
+    //draws a label, the Nbuck coin, then the amount, e.g. "Bank: (coin) 1,250.00"
+    private void drawMoney(Graphics g, String label, String amount, String after, int x, int y) {
+        FontMetrics fm = g.getFontMetrics();
+        g.drawString(label, x, y);
+        x += fm.stringWidth(label);
+        int size = fm.getAscent() + 2;
+        g.drawImage(nbuck, x, y - size + 3, size, size, this);
+        x += size + 4;
+        g.drawString(amount + after, x, y);
+    }
+
     private void endGame(String message) {
         JOptionPane.showMessageDialog(this, message);
         System.exit(0);
@@ -431,9 +448,9 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
 
     //main method and allows launch of game
     public static void main(String[] args) {
-        String name = JOptionPane.showInputDialog("You just inherited a supermarket and $50,000 of debt.\n"
-                + "Pay it off before it reaches $100,000. Good luck!\n\n"
-                + "What is the name of your store?");
+        String name = JOptionPane.showInputDialog("<html>You just inherited a supermarket and " + COIN + " 50,000 of debt.<br>"
+                + "Pay it off before it reaches " + COIN + " 100,000. Good luck!<br><br>"
+                + "What is the name of your store?</html>");
         if (name == null) {
             return;
         }

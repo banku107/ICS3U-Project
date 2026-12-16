@@ -26,6 +26,8 @@ public class Shelf {
     public static final int MAX_SHELVES = 16;
     public static final int MAX_STOCK_PER_SHELF = 100;
     public static final int SLOTS_SHOWN = 20;
+    public static final int FIRST_SHELF_PRICE = 100;
+    public static final int SHELF_PRICE_STEP = 50;
 
     // shared counters for shelf IDs and how many shelves were bought
     private static int totalShelves = 0;
@@ -83,7 +85,7 @@ public class Shelf {
 
     // first bought shelf is $100 and goes up $50 each time
     public static int getNextShelfPrice() {
-        return 100 + (shelvesBought * 50);
+        return FIRST_SHELF_PRICE + (shelvesBought * SHELF_PRICE_STEP);
     }
 
     // turns item ID into its name
@@ -136,7 +138,7 @@ public class Shelf {
     public String toString() {
         String slots = "";
         int perSlot = MAX_STOCK_PER_SHELF / SLOTS_SHOWN;
-        int filled = (numStock + perSlot - 1) / perSlot;
+        int filled = (int) Math.ceil(numStock / (double) perSlot);
         for (int i = 0; i < SLOTS_SHOWN; i++) {
             if (i < filled) {
                 slots += "[X]";

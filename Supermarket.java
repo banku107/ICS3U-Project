@@ -5,9 +5,6 @@ backroom shelf, prices, hired employees, and Mailbox
 
 Methods in this file:
 buyStock, sellStock, hireEmployee, deleteEmployee, openStore (runs day cycle), stockAllShelves
-
-Objects held:
-store
 */
 public class Supermarket {
     // market prices and BulkMart supplier prices (index 0 to 15 matches Shelf constants)
@@ -33,6 +30,11 @@ public class Supermarket {
     public static final int LOAN_INTEREST = 300;
     public static final int GAME_OVER_DEBT = -100000;
     public static final int MAX_CASHIERS = 3;
+    public static final double START_MONEY = 1500.0;
+    public static final double START_DEBT = -50000.0;
+    public static final int START_SHELVES = 3;
+    public static final double QUEST_CHANCE = 0.25;
+    public static final int DEBT_LETTER_DAYS = 3;
     // names for random job applicants
     private static final String[] APPLICANT_NAMES = {
             "Jeff", "Nimansh", "Xi", "Avik", "Amy", "James", "Cornelius",
@@ -72,8 +74,8 @@ public class Supermarket {
         }
 
         this.name = name;
-        bankAccount = 1500.0; // starting money (tested: about 3 in 4 games winnable)
-        debt = -50000.0;
+        bankAccount = START_MONEY;
+        debt = START_DEBT;
         starRating = 3.0;
         cleanliness = 100;
         dailyIncome = 0.0;
@@ -81,7 +83,7 @@ public class Supermarket {
 
         backroomStock = new int[Shelf.NUM_ITEMS];
         // start with 3 inherited empty shelves ($0 refund)
-        shelves = new Shelf[3];
+        shelves = new Shelf[START_SHELVES];
         for (int i = 0; i < shelves.length; i++) {
             shelves[i] = new Shelf(0);
         }
@@ -619,7 +621,8 @@ public class Supermarket {
                 if (shelves[j].getItemType() != Shelf.BLANK && shelves[j].getRoom() > 0) {
                     int moved = fillShelf(shelves[j], stocker.getStamina() * ITEMS_PER_STAMINA);
                     if (moved > 0) {
-                        stocker.useStamina((moved + ITEMS_PER_STAMINA - 1) / ITEMS_PER_STAMINA);
+                        // round up so a part of a load still costs 1 stamina
+                        stocker.useStamina((int) Math.ceil(moved / (double) ITEMS_PER_STAMINA));
                     }
                 }
             }
@@ -637,7 +640,7 @@ public class Supermarket {
             if (dirt <= 0) {
                 break;
             }
-            int work = (dirt + CLEAN_PER_STAMINA - 1) / CLEAN_PER_STAMINA;
+            int work = (int) Math.ceil(dirt / (double) CLEAN_PER_STAMINA);
             if (work > janitors[i].getStamina()) {
                 work = janitors[i].getStamina();
             }
@@ -737,7 +740,7 @@ public class Supermarket {
 
         if (activeQuest != null && activeQuest.isActive()) {
             activeQuest.checkProgress(this);
-        } else if (Math.random() < 0.25) {
+        } else if (Math.random() < QUEST_CHANCE) {
             activeQuest = Quest.randomQuest(this);
             addLetter(activeQuest.makeLetter(this));
             System.out.println("A new quest arrived in your mailbox!");
@@ -746,7 +749,7 @@ public class Supermarket {
         // 6. print day summary and send new mail
         printDaySummary();
         addLetter(new Letter(this, randomApplicant()));
-        if (debt < 0 && day % 3 == 0) {
+        if (debt < 0 && day % DEBT_LETTER_DAYS == 0) {
             addLetter(new Letter(this));
         }
     }

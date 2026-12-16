@@ -30,7 +30,7 @@ public class DevMenu {
 
     // the popup itself, returns the number of the button they clicked
     private static int showMenu(Supermarket store, String lastThing) {
-        String text = "Bank: $" + String.format("%.2f", store.getBankAccount()) + "\n";
+        String text = "Bank: $" + Main.money(store.getBankAccount()) + "\n";
         text += "Stars: " + store.getStarRating() + "\n";
         text += "Cleanliness: " + store.getCleanliness() + "/" + MAX_CLEAN + "\n";
         text += "Mail: " + store.getMailbox().length + "\n\n";

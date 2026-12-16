@@ -1,4 +1,4 @@
-public class Customer extends Person{
+public class Customer extends Person {
 
     private int consumerism;
     private int irritability;
@@ -20,7 +20,7 @@ public class Customer extends Person{
     public static final int TROUBLE_ROLL = 30;
     public static final int CONSUMERISM_PER_ITEM = 2;
 
-    public Customer (int t) {
+    public Customer(int t) {
 
         super();
         type = t;

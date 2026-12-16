@@ -147,7 +147,8 @@ public class Employee extends Person {
 
     @Override
     public String toString() {
-        String info = super.toString() + ", " + getTypeStr() + ", level " + level + ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina();
+        String info = super.toString() + ", " + getTypeStr() + ", level " + level;
+        info += ", wage $" + getWage() + ", stamina " + stamina + "/" + getMaxStamina();
         if (criminalRecord) {
             info += ", has a criminal record";
         }

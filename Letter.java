@@ -4,7 +4,6 @@ import java.util.Random;
 //The mailbox is a Letter[] array so use addLetter/removeLetter
 //Example for integration of the code: mailBox = Letter.addLetter(mailBox, new Letter(this));
 
-//Class Letter
 public class Letter {
 
     public static final int LOAN_SHARK = 0;
@@ -23,7 +22,7 @@ public class Letter {
 
     // Customer Complaints
     private static final String[] COMPLAINT_DIALOGUE = {
-            "Man, your security sucks, they said that they are from Dagestan and they are going to beat me up or something like that",
+            "Man, your security sucks, some guy cut me in line and stole my shopping cart and nobody did anything about it",
             "YO FRIDGES TOO COLD MAN! HAD ME SHIVERN.\nUR LIGHTS TOO BRIGHT AND UR HEATER TOO HOT.\nMAN ALSO UR SECURITY IS STEALING MY STAMPS.",
             "Your store is nasty, too much garbage on the floor.\nI saw the janitor walk out of the bathroom without washing his hands\nEw."
     };

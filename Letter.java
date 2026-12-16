@@ -2,7 +2,6 @@ import java.util.Random;
 
 //Mailbox contains job applications, loan shark reminders, and complaints
 //The mailbox is a Letter[] array so use addLetter/removeLetter
-//Example for integration of the code: mailBox = Letter.addLetter(mailBox, new Letter(this));
 
 public class Letter {
 
@@ -31,7 +30,7 @@ public class Letter {
     private static final String[][] WORKER_DIALOGUE = {
             { // cashier
                     "I have extensive knowledge behind managing money for billion dollar companies.\nPrevious work experience: McDonald's Cashier",
-                    "I am a young student, and I get good grades.\nReport Card:\nMath:18%\nEnglish:25%\nScience:2%\nHistory:99%%"
+                    "I am a young student, and I get good grades.\nReport Card:\nMath:18%\nEnglish:25%\nScience:2%\nHistory:99%"
             },
             { // restocker
                     "I really need a job I need some cash.\nI work hard and I don't complain.",
@@ -60,7 +59,7 @@ public class Letter {
         type = LOAN_SHARK;
         title = "FRIENDLY REMINDER";
         sender = "The Loan Sharks";
-        message = build(s, pick(LOAN_DIALOGUE) + "\n\nAmount owed: $" + String.format("%,.2f", Math.abs(s.getDebt())), "Sincerely,");
+        message = build(s, pick(LOAN_DIALOGUE) + "\n\nAmount owed: $" + Main.money(Math.abs(s.getDebt())), "Sincerely,");
     }
 
     // customer complaint, written by the customer
@@ -160,8 +159,7 @@ public class Letter {
         for (int i = 0; i < smaller.length; i++) {
             if (i < index) {
                 smaller[i] = mailbox[i];
-            }
-            else {
+            } else {
                 smaller[i] = mailbox[i + 1];
             }
         }

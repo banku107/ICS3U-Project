@@ -13,6 +13,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.io.File;
 
 public class GUI extends JPanel implements ActionListener, MouseListener {
 
@@ -61,7 +62,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
     private Image nbuck; //the Nbuck coin that replaces the dollar sign
 
     //the coin as an HTML image, for buttons and pop-up messages
-    public static final String COIN = "<img src='" + new java.io.File("nbuck.png").toURI() + "' width='18' height='18'>";
+    public static final String COIN = "<img src='" + new File("nbuck.png").toURI() + "' width='18' height='18'>";
 
     private JButton openButton;
     private JButton buyShelfButton;
@@ -422,7 +423,9 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
         }
         try {
             double paid = store.payDebt(Double.parseDouble(answer));
-            JOptionPane.showMessageDialog(this, "<html>You paid " + COIN + " " + Main.money(paid) + ".</html>");
+            if (paid > 0) {
+                JOptionPane.showMessageDialog(this, "<html>You paid " + COIN + " " + Main.money(paid) + ".</html>");
+            }
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "Please type a number.");
         }
@@ -434,7 +437,7 @@ public class GUI extends JPanel implements ActionListener, MouseListener {
 
 
 
-    //draws a label, the Nbuck coin, then the amount, e.g. "Bank: (coin) 1,250.00"
+    //draws a label, the Nbuck coin, then the amount, e.g. "Bank: (coin) 1250.00"
     private void drawMoney(Graphics g, String label, String amount, String after, int x, int y) {
         FontMetrics fm = g.getFontMetrics();
         g.drawString(label, x, y);

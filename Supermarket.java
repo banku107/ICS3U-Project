@@ -40,7 +40,7 @@ public class Supermarket {
             "Jordan", "Marika", "Chris"};
     // shared day counter and prices set by the player
     private static int day = 0;
-    private static double[] itemPrices = MARKET_PRICES.clone();
+    private static double[] itemPrices = new double[Shelf.NUM_ITEMS];
 
     // store data fields
     private String name;
@@ -294,7 +294,10 @@ public class Supermarket {
     }
 
     public boolean canHire(Employee e) {
-        return e.getEmployeeType() != Employee.CASHIER || employeesHired[Employee.CASHIER].length < MAX_CASHIERS;
+        if (e.getEmployeeType() == Employee.CASHIER && employeesHired[Employee.CASHIER].length >= MAX_CASHIERS) {
+            return false;
+        }
+        return true;
     }
 
     public int getNumEmployeesHired() {

@@ -1,12 +1,13 @@
 import java.util.Scanner;
 
-public class Main{
+public class Main {
     // win is when they pay off debt
     // lose is when their debt reaches 100k or above
 
-    static Supermarket store;// player's store
+    static Supermarket store; // player's store
     static Scanner input = new Scanner(System.in); // one scanner for the whole game
-    public static void main(String[] args){
+
+    public static void main(String[] args) {
         System.out.println("");
         System.out.println("WELCOME TO SUPERMARKET TYCOON");
         System.out.println("");
@@ -17,106 +18,96 @@ public class Main{
         // ask for name of store. If just enter is pressed, give it default name
         System.out.println("What is the name of your store?");
         String name = input.nextLine();
-        if(name.equals("")){
+        if (name.equals("")) {
             name = "My SuperMarket";
-
         }
-        //create store(sets up debt, shelves, money and first cashier)
+        // create store(sets up debt, shelves, money and first cashier)
         store = new Supermarket(name);
 
         System.out.println();
         System.out.println("Tip: your shelves start empty. Pick items to stock them up!");
         System.out.println("buy stock from the BulkMart and then open the store with new merch");
 
-
-        //main gameplay loop
+        // main gameplay loop
         boolean playing = true;
 
-        while(playing){
+        while (playing) {
             printMainMenu();
             int choice = readInt("Choose an option", 0, 10);
 
-
-            //send the player whatever choice they picked
-            switch(choice){
+            switch (choice) {
                 case 1:
                     store.openStore();
 
                     // check if game is over every day
 
-                    if(store.isGameOver()){
+                    if (store.isGameOver()) {
                         System.out.println();
                         System.out.println(" GAME OVER ");
-                        System.out.println("Your debt reached $"+Math.abs(store.getDebt())+ ". The loan sharks are here!" );
+                        System.out.println("Your debt reached $" + Math.abs(store.getDebt()) + ". The loan sharks are here!");
                         System.out.println("You lasted " + Supermarket.getDay() + " days");
                         playing = false;
-
-                    }else if(store.isDebtFree()){
+                    } else if (store.isDebtFree()) {
                         System.out.println();
                         System.out.println("YOU WIN!");
-                        System.out.println("You paid off all your debt in "+ Supermarket.getDay() + " days");
+                        System.out.println("You paid off all your debt in " + Supermarket.getDay() + " days");
                         playing = false;
-
                     }
-                        break;
-                case 2: 
-                        // show everything about the store at one
-                        System.out.println();
-                        store.showStats();
-                        System.out.println();
-                        store.showInventory();
-                        System.out.println();
-                        store.printShelves(store.getShelves());
-                        break;
-                        
+                    break;
+                case 2:
+                    // show everything about the store at once
+                    System.out.println();
+                    store.showStats();
+                    System.out.println();
+                    store.showInventory();
+                    System.out.println();
+                    store.printShelves(store.getShelves());
+                    break;
+
                 case 3:
-                        //stock buy menu
-                        store.buyStock();
-                        break;
+                    store.buyStock();
+                    break;
                 case 4:
-                        // stock sell menu from stock buyer(lower price sell)
-                        store.sellStock();
-                        break;
+                    // stock sell menu from stock buyer(lower price sell)
+                    store.sellStock();
+                    break;
                 case 5:
-                        shelfMenu();
-                        break;
+                    shelfMenu();
+                    break;
                 case 6:
-                        priceMenu();
-                        break;
+                    priceMenu();
+                    break;
                 case 7:
-                        employeeMenu();
-                        break;
+                    employeeMenu();
+                    break;
                 case 8:
-                        mailboxMenu();
-                        break;
+                    mailboxMenu();
+                    break;
                 case 9:
-                        store.getInsurance().insuranceMenu();
-                        break;
+                    store.getInsurance().insuranceMenu();
+                    break;
                 case 10:
-                        if(payDebtMenu()){
-                            System.out.println();
-                            System.out.println("YOU WIN!");
-                            System.out.println("You paid off all your debt in "+ Supermarket.getDay() + " days");
-                            playing = false;
-                        }
-                        break;
-                case 0:
-                        // quit the game
+                    if (payDebtMenu()) {
+                        System.out.println();
+                        System.out.println("YOU WIN!");
+                        System.out.println("You paid off all your debt in " + Supermarket.getDay() + " days");
                         playing = false;
-                        break;
+                    }
+                    break;
+                case 0:
+                    playing = false;
+                    break;
             }
         }
         System.out.println();
         System.out.println("Thanks for playing");
-        
-        
-        //check 
     }
-    public static void  printMainMenu(){
-        System.out.println();
-        //top : Store name, day, money and rating
 
-        System.out.println(" " +  store.getName() + " Day: "+ Supermarket.getDay() + " $ "+money(store.getBankAccount()) + " " +store.getStarRating() + " stars");
+    public static void printMainMenu() {
+        System.out.println();
+        // top : Store name, day, money and rating
+
+        System.out.println(" " + store.getName() + " Day: " + Supermarket.getDay() + " $ " + money(store.getBankAccount()) + " " + store.getStarRating() + " stars");
         System.out.println("1. Open the store to play the next day");
         System.out.println("2. View stats and inventory");
         System.out.println("3. Buy Stock");
@@ -130,80 +121,71 @@ public class Main{
         System.out.println("0. Quit");
     }
 
-
-    // ask for whole number betwen max and min
-    //keep asking until user will type 
-    public static int readInt(String prompt, int min, int max){
-        while(true){
+    // ask for whole number between min and max
+    // keep asking until user types a valid one
+    public static int readInt(String prompt, int min, int max) {
+        while (true) {
             System.out.println(prompt);
             String line = input.nextLine(); // read whole line and avoid nextInt and nextLine skipping
-            try{
-                //parse input into ints
-                // catch will get any exceptions
+            try {
                 int num = Integer.parseInt(line.trim());
-                if(num>=min && num<=max){
+                if (num >= min && num <= max) {
                     return num;
                 }
-
-
-
-            }catch(Exception e ){
+            } catch (Exception e) {
                 // typed something that isn't a number
-                //error message prints again and method goes again
+                // error message prints again and method goes again
             }
-            System.out.println("Please enter valid number from "+min+" to "+max);
+            System.out.println("Please enter valid number from " + min + " to " + max);
         }
     }
 
-    // polymorphism readInt for double
-    public static double readDouble(String prompt, double min, double max){
-        while(true){
+    // same as readInt but for decimals
+    public static double readDouble(String prompt, double min, double max) {
+        while (true) {
             System.out.println(prompt);
             String line = input.nextLine();
-            try{
+            try {
                 double num = Double.parseDouble(line.trim());
-                if(num>=min && num<=max){
+                if (num >= min && num <= max) {
                     return num;
                 }
-            }catch(Exception e){
+            } catch (Exception e) {
                 // typed something that isn't a number
-                //error message prints again and method goes again
+                // error message prints again and method goes again
             }
-            System.out.println("Please enter number from "+min+" to "+max);
-
-        }
-
-        //turns double into money string with 2 decimals like 12.5 to "12.50"
-       
-
-    }
-    public static String money(double amount){
-            return String.format("%.2f", amount);// learnt from google on how to turn decimal into string fast
-            
-        }
-
-    //prints list of items(1= apple etc)
-    //item ID will start at 0 so we add 1 to make sure menu starts at 1
-    public static void printItemList(){
-        for(int i = 0; i<Shelf.NUM_ITEMS;i++){
-            System.out.println((i+1) + ". " + Shelf.getItemStr(i));
+            System.out.println("Please enter number from " + min + " to " + max);
         }
     }
 
-    //shows shelves and lets player pick one and returns null if they can cancel.
-    public static Shelf chooseShelf(String prompt){
+    // turns double into money string with 2 decimals like 12.5 to "12.50"
+    public static String money(double amount) {
+        return String.format("%.2f", amount); // learnt from google on how to turn decimal into string fast
+    }
+
+    // prints list of items(1= apple etc)
+    // item ID will start at 0 so we add 1 to make sure menu starts at 1
+    public static void printItemList() {
+        for (int i = 0; i < Shelf.NUM_ITEMS; i++) {
+            System.out.println((i + 1) + ". " + Shelf.getItemStr(i));
+        }
+    }
+
+    // shows shelves and lets player pick one and returns null if they cancel
+    public static Shelf chooseShelf(String prompt) {
         Shelf[] shelves = store.getShelves();
         store.printShelves(shelves);
         int num = readInt(prompt + " (0 to cancel)", 0, shelves.length);
-        if(num == 0){
+        if (num == 0) {
             return null;
         }
-        return shelves[num-1];
+        return shelves[num - 1];
     }
-    //lets player set up fill empty buy and sell their shelves
-    public static void shelfMenu(){
+
+    // lets player set up fill empty buy and sell their shelves
+    public static void shelfMenu() {
         boolean inMenu = true;
-        while(inMenu){
+        while (inMenu) {
             System.out.println();
             System.out.println("SHELF MANAGEMENT");
             store.printShelves(store.getShelves());
@@ -212,13 +194,12 @@ public class Main{
             System.out.println("2. Fill shelf with stock from backroom");
             System.out.println("3. Fill all shelves with stock from backroom");
             System.out.println("4. Empty shelf and return stock to backroom");
-            System.out.println("5. Buy new shelf ($"+Shelf.getNextShelfPrice()+")");// price will go up each time
+            System.out.println("5. Buy new shelf ($" + Shelf.getNextShelfPrice() + ")"); // price will go up each time
             System.out.println("6. Sell shelf");
             System.out.println("0. Back");
             int choice = readInt("Choose an option", 0, 6);
 
-            switch(choice){
-                
+            switch (choice) {
                 case 1:
                     setShelfItem();
                     break;
@@ -229,12 +210,11 @@ public class Main{
                     store.stockAllShelves();
                     break;
                 case 4:
-                    //empty a shelf so everything goes into inventory
+                    // empty a shelf so everything goes into inventory
                     Shelf shelf = chooseShelf("Which shelf?");
-                    if (shelf !=null){
+                    if (shelf != null) {
                         store.emptyShelf(shelf);
                         System.out.println("Shelf is emptied so everything goes back to the backroom");
-
                     }
                     break;
                 case 5:
@@ -245,15 +225,14 @@ public class Main{
                     break;
                 default:
                     inMenu = false;
-                
-
             }
         }
     }
-    public static void setShelfItem(){
+
+    public static void setShelfItem() {
         Shelf shelf = chooseShelf("Which shelf?");
         if (shelf == null) {
-            return; // cancelled
+            return;
         }
         printItemList();
         // Subtract 1 so the menu number matches the item ID (1 -> 0 = apple)
@@ -296,7 +275,6 @@ public class Main{
         } else if (store.getBankAccount() < price) {
             System.out.println("You can't afford a new shelf.");
         } else {
-            // Take the money, then add the shelf
             store.setBankAccount(store.getBankAccount() - price);
             store.addShelf();
             System.out.println("Bought a new shelf for $" + price + ".");
@@ -320,7 +298,6 @@ public class Main{
         System.out.println("Shelf sold for $" + shelf.getBOUGHT_PRICE() + ". Its items went to the backroom.");
     }
 
-    // ---------------- PRICE MENU ----------------
     // Lets the player change how much each item sells for
     public static void priceMenu() {
         boolean inMenu = true;
@@ -339,7 +316,7 @@ public class Main{
 
             int item = readInt("Which price do you want to change? (0 to go back): ", 0, Shelf.NUM_ITEMS) - 1;
             if (item < 0) {
-                inMenu = false; // they picked 0
+                inMenu = false;
             } else {
                 // Minimum price is 1 cent so nothing can be free or negative
                 double newPrice = readDouble("New price for " + Shelf.getItemStr(item) + ": $", 0.01, 1000);
@@ -348,8 +325,6 @@ public class Main{
             }
         }
     }
-
-    // ---------------- EMPLOYEE MENU ----------------
 
     // Lists every employee and lets the player pick one. Returns null if they cancel.
     public static Employee chooseEmployee(String prompt) {
@@ -398,7 +373,6 @@ public class Main{
                 Employee e = chooseEmployee("Which employee?");
                 if (e != null) {
                     if (choice == 1) {
-                        // View: print their resume (uses Employee's toString)
                         System.out.println();
                         System.out.println(e);
                         System.out.println("Hired on day: " + e.getDayHired());
@@ -410,7 +384,6 @@ public class Main{
                             System.out.println(e.getName() + " is already max level!");
                         }
                     } else if (choice == 3) {
-                        // Fire: removes them from the store's employee array
                         store.deleteEmployee(e);
                         System.out.println(e.getName() + " has been fired.");
                     }
@@ -419,7 +392,6 @@ public class Main{
         }
     }
 
-   
     public static boolean payDebtMenu() {
         System.out.println();
         System.out.println(" PAY DEBT ");
@@ -452,7 +424,6 @@ public class Main{
                 System.out.println("Your mailbox is empty.");
                 inMenu = false;
             } else {
-                // List every letter's title
                 for (int i = 0; i < mail.length; i++) {
                     System.out.println((i + 1) + ". " + mail[i].getTitle());
                 }
@@ -488,31 +459,11 @@ public class Main{
             }
             // choice 0: do nothing, the letter stays in the mailbox
         } else {
-            // Any other letter (complaint or loan reminder) can just be thrown away
+            // Any other letter (complaint, loan reminder, report or quest) can just be thrown away
             int choice = readInt("1. Throw it away   0. Keep it: ", 0, 1);
             if (choice == 1) {
                 store.deleteLetter(letter);
             }
         }
     }
-    }
-
-
-
-
-
-// other methods to be added
-// readDouble(prompt, min, max)
-// money(amount)
-//printItemlist()
-// chooseShelf(prompt)
-// shelfmenu()
-//setshelfitem()
-//buyShelf()
-//sellShelf()
-//pricemenu()
-//chooseemployee(prompt)
-//employeemenu()
-//mailboxMenu()
-//readLetter()
-
+}

@@ -44,7 +44,7 @@ public class Main {
                     if (store.isGameOver()) {
                         System.out.println();
                         System.out.println(" GAME OVER ");
-                        System.out.println("Your debt reached $" + Math.abs(store.getDebt()) + ". The loan sharks are here!");
+                        System.out.println("Your debt reached $" + money(Math.abs(store.getDebt())) + ". The loan sharks are here!");
                         System.out.println("You lasted " + Supermarket.getDay() + " days");
                         playing = false;
                     } else if (store.isDebtFree()) {
@@ -132,7 +132,7 @@ public class Main {
                 if (num >= min && num <= max) {
                     return num;
                 }
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 // typed something that isn't a number
                 // error message prints again and method goes again
             }
@@ -150,7 +150,7 @@ public class Main {
                 if (num >= min && num <= max) {
                     return num;
                 }
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 // typed something that isn't a number
                 // error message prints again and method goes again
             }
@@ -238,9 +238,9 @@ public class Main {
         // Subtract 1 so the menu number matches the item ID (1 -> 0 = apple)
         int item = readInt("What should this shelf hold? (0 to cancel): ", 0, Shelf.NUM_ITEMS) - 1;
         if (item < 0) {
-            return; // they picked 0, so item is -1 (cancelled)
+            return;
         }
-        store.emptyShelf(shelf); // old items go back to the backroom first so nothing is lost
+        store.emptyShelf(shelf);
         shelf.setItemType(item);
         System.out.println("This shelf now holds " + Shelf.getItemStr(item) + ".");
 
@@ -262,7 +262,7 @@ public class Main {
             System.out.println("Set an item for this shelf first.");
             return;
         }
-        int moved = store.fillShelf(shelf, shelf.getRoom()); // getRoom = how many more fit
+        int moved = store.fillShelf(shelf, shelf.getRoom());
         System.out.println("Moved " + moved + " " + Shelf.getItemStr(shelf.getItemType()) + " onto the shelf.");
     }
 
@@ -292,8 +292,8 @@ public class Main {
         if (shelf == null) {
             return;
         }
-        store.emptyShelf(shelf); // save the items first
-        store.setBankAccount(store.getBankAccount() + shelf.getBOUGHT_PRICE()); // refund
+        store.emptyShelf(shelf);
+        store.setBankAccount(store.getBankAccount() + shelf.getBOUGHT_PRICE());
         store.deleteShelf(shelf);
         System.out.println("Shelf sold for $" + shelf.getBOUGHT_PRICE() + ". Its items went to the backroom.");
     }
@@ -328,7 +328,7 @@ public class Main {
 
     // Lists every employee and lets the player pick one. Returns null if they cancel.
     public static Employee chooseEmployee(String prompt) {
-        Employee[] all = store.getAllEmployees(); // every employee in one normal array
+        Employee[] all = store.getAllEmployees();
         if (all.length == 0) {
             System.out.println("You have no employees.");
             return null;
@@ -369,7 +369,6 @@ public class Main {
             if (choice == 0) {
                 inMenu = false;
             } else {
-                // All 3 options need an employee, so pick one first
                 Employee e = chooseEmployee("Which employee?");
                 if (e != null) {
                     if (choice == 1) {
@@ -445,12 +444,11 @@ public class Main {
         System.out.println();
 
         if (letter.getType() == Letter.JOB_APPLICATION) {
-            // Job application: the letter holds the person who applied
             Employee applicant = letter.getApplicant();
             System.out.println("1. Hire " + applicant.getName() + "   2. Reject   0. Keep for later");
             int choice = readInt("Choose: ", 0, 2);
             if (choice == 1) {
-                store.hireEmployee(applicant); // adds them to the right row of the employee array
+                store.hireEmployee(applicant);
                 store.deleteLetter(letter);
                 System.out.println("You hired " + applicant.shortInfo() + "!");
             } else if (choice == 2) {

@@ -14,6 +14,9 @@ public class Insurance {
     public static final double ROBBERY_CHANCE = 0.05; // 5% chance of robbery each day
     public static final double SEC_PROT = 0.01; // each guard lowers chance of robbery by 1%
     public static final double EMP_THEFT_CHANCE = 0.1; // 10% chance for criminal employee to steal
+    public static final double ROBBERY_PERCENT = 0.2; // robber takes 20% to 40% of the bank
+    public static final int MIN_THEFT = 50;
+    public static final int MAX_THEFT = 200;
 
     private boolean insured;
     private int preem;
@@ -55,7 +58,7 @@ public class Insurance {
         double chance = ROBBERY_CHANCE - guards * SEC_PROT;
 
         if (Math.random() < chance && store.getBankAccount() > 0) {
-            double percent = 0.2 + Math.random() * 0.2;
+            double percent = ROBBERY_PERCENT + Math.random() * ROBBERY_PERCENT;
             int stolen = (int) (store.getBankAccount() * percent);
             store.setBankAccount(store.getBankAccount() - stolen);
             System.out.println();
@@ -75,7 +78,7 @@ public class Insurance {
         for (int i = 0; i < all.length; i++) {
             Employee e = all[i];
             if (e.hasCriminalRecord() && Math.random() < EMP_THEFT_CHANCE) {
-                int stolen = 50 + (int) (Math.random() * 151); // 50 to 200
+                int stolen = MIN_THEFT + (int) (Math.random() * (MAX_THEFT - MIN_THEFT + 1));
                 // can't steal more than what the store has
                 if (stolen > store.getBankAccount()) {
                     stolen = (int) store.getBankAccount();

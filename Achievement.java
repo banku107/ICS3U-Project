@@ -6,6 +6,7 @@ public class Achievement {
     public static final int SURVIVOR = 4; // for surviving for a whole month with the store
     public static final int DEBT_DESTROYER = 5; // paying off 10k in debt
     public static final int SHELF_MAXXER = 6; // have 10 shelves
+    public static final int NUM_ACHIEVEMENTS = 7;
 
     private int id;
     private String name;
@@ -23,7 +24,7 @@ public class Achievement {
 
     // makes every achievement in game and returns them as elements in array
     public static Achievement[] createAll() {
-        Achievement[] list = new Achievement[7];
+        Achievement[] list = new Achievement[NUM_ACHIEVEMENTS];
         list[0] = new Achievement(FORWARDS_EVER, "Making money", "Make a profit in a single day", 100);
         list[1] = new Achievement(RICH, "Big Bank", "Have $10,000 in your bank account", 1000);
         list[2] = new Achievement(JFS, "Five Star Service", "Reach 5 star rating", 750);
